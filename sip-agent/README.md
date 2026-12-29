@@ -36,7 +36,7 @@ Node 22 or newer. Speech uses `say` on a Mac or `espeak-ng` elsewhere, and whisp
 
 ## Recipe
 
-https://voiceaibuilder.dev/cookbook/your-first-voice-agent
+https://voiceaibuilder.dev/cookbook/vapi-sip-agent
 https://voiceaibuilder.dev/cookbook/inbound-sip-agent
 
 ## License

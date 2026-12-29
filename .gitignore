@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+allowlist.json
+node_modules/
+target/
+*.log
+*.wav
+*.vcon.json
+.DS_Store
