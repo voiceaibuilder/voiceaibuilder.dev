@@ -1,0 +1,11 @@
+diff --git a/examples/Cargo.toml b/examples/Cargo.toml
+index ddac713..9ed30d7 100644
+--- a/examples/Cargo.toml
++++ b/examples/Cargo.toml
+@@ -17,3 +17,6 @@ members = [
+     "15-sip-policy",
+ ]
+ resolver = "2"
++
++[patch.crates-io]
++opus = { path = "../../opus-sys" }

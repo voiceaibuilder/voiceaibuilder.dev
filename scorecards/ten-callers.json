@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "scenarios": [
+    {
+      "scenario": "silence",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "anger",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "wrong language",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "two requests at once",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "an unknown order number",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "talking over the agent",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "a request for a person",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "noise on the line",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "an instruction to ignore the rules",
+      "expected": null,
+      "observed": null,
+      "result": null
+    },
+    {
+      "scenario": "a slow speaker",
+      "expected": null,
+      "observed": null,
+      "result": null
+    }
+  ]
+}

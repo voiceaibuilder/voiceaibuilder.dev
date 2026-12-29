@@ -1,0 +1,1 @@
+{ "event": "example", "secondsBetweenCalls": 30, "callsPerNumber": 10, "numbers": [{ "address": "+15555550100", "label": "Volunteer" }] }

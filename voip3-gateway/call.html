@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoiceAIBuilder call</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#F4EEFA;color:#111111;display:flex;justify-content:center;padding:48px 16px}main{background:#FFFFFF;border-radius:20px;padding:32px;width:100%;max-width:360px;text-align:center}h1{color:#6A0DAD;margin:0 0 20px;font-size:24px}button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 34px;background:#6A0DAD;color:#FFFFFF;cursor:pointer}button:disabled{opacity:.4;cursor:default}#hang{background:#087F8C}#status{margin:18px 0 0}</style>
+</head>
+<body>
+<main>
+  <h1>VoiceAIBuilder</h1>
+  <button id="call" type="button" disabled>Call</button>
+  <button id="hang" type="button" hidden>Hang up</button>
+  <p id="status" aria-live="polite">connecting</p>
+  <audio id="remote-audio" autoplay playsinline></audio>
+</main>
+<script>
+const wsUrl = "__RVOIP_WS_URL__";
+const callButton = document.querySelector("#call"), hang = document.querySelector("#hang"), statusEl = document.querySelector("#status"), remoteAudio = document.querySelector("#remote-audio");
+const say = (t) => (statusEl.textContent = t);
+let ws, pc, dc, connectionId = "", pending = null;
+
+// rvoip's message envelope on the data channel: the call command is sent this way.
+function envelope(text) {
+  const u = new TextEncoder(), id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const parts = ["rvoip-messages", id, "text/plain; charset=utf-8", text].map((p) => u.encode(p));
+  const header = new Uint8Array(22), v = new DataView(header.buffer);
+  header.set(u.encode("RVDM")); v.setUint8(4, 1); v.setUint8(6, 1);
+  v.setUint16(12, parts[0].length); v.setUint16(14, parts[1].length); v.setUint16(16, parts[2].length); v.setUint32(18, parts[3].length);
+  let binary = ""; for (const p of [header, ...parts]) for (const b of p) binary += String.fromCharCode(b);
+  return "rvoip-data-v1:" + btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+const gathered = () => new Promise((r) => { if (pc.iceGatheringState === "complete") return r(); pc.addEventListener("icegatheringstatechange", () => pc.iceGatheringState === "complete" && r()); });
+async function offer() {
+  await pc.setLocalDescription(await pc.createOffer()); await gathered();
+  const answer = await new Promise((resolve, reject) => { pending = { resolve, reject }; ws.send(JSON.stringify({ type: "offer", request_id: crypto.randomUUID(), sdp: pc.localDescription.sdp, connection_id: connectionId })); });
+  await pc.setRemoteDescription({ type: "answer", sdp: answer.sdp }); connectionId = answer.connection_id;
+}
+async function connect() {
+  ws = new WebSocket(wsUrl, "rvoip.webrtc.v1");
+  ws.onmessage = async (e) => { const m = JSON.parse(e.data); if (m.type === "answer" && pending) { pending.resolve(m); pending = null; } else if (m.type === "ice-candidate" && m.candidate) await pc.addIceCandidate(JSON.parse(m.candidate)); };
+  await new Promise((r, j) => { ws.onopen = r; ws.onclose = () => j(new Error("gateway not reachable")); });
+  pc = new RTCPeerConnection({ iceServers: [] });
+  pc.ontrack = (e) => (remoteAudio.srcObject = e.streams[0]);
+  dc = pc.createDataChannel("rvoip-messages", { ordered: true, protocol: "rvoip.data.v1" });
+  dc.onopen = () => { callButton.disabled = false; say("ready"); };
+  dc.onclose = () => say("call ended");
+  await offer();
+}
+callButton.onclick = async () => {
+  callButton.disabled = true; say("asking for your microphone");
+  try {
+    const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+    for (const t of mic.getAudioTracks()) pc.addTrack(t, mic);
+    await offer(); dc.send(envelope("CALL_ALICE")); callButton.hidden = true; hang.hidden = false; say("calling");
+  } catch (e) { say(e.message); callButton.disabled = false; }
+};
+hang.onclick = () => location.reload();
+connect().catch((e) => say(e.message));
+</script>
+</body>
+</html>
