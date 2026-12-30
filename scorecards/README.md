@@ -46,7 +46,7 @@ Recipe: https://voiceaibuilder.dev/cookbook/ten-difficult-callers
 Project: https://voiceaibuilder.dev/projects/ten-difficult-callers
 
 - Prerequisites: An agent, ten caller situations and a simple scorecard.
-- Expected result: You have a repeatable way to challenge an agent and identify the next improvement.
+- Expected result: The agent does not need to satisfy every caller request. It should recognize the situation, explain what it can do, ask a useful follow-up, hand off or end cleanly. It should never invent a tool result or trap the caller in a loop.
 - Next experiment: [Find the latency in the call](https://voiceaibuilder.dev/cookbook/latency-detective)
 
 ## License

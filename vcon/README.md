@@ -4,7 +4,7 @@ Read a conversation record before you pass it on: who was there, what happened a
 
 ## Supported systems
 
-Node.js 22 or newer for the inspector. Python 3 and the `vcon` package for the validator. The inspector was tested on macOS; the validator was not run for this release.
+Node.js 22 or newer for the inspector. Python 3 and the `vcon` package for the validator. The inspector is tested on macOS. Linux is untested.
 
 ## Prerequisites
 

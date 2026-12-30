@@ -81,8 +81,8 @@ Project: https://voiceaibuilder.dev/projects/outbound-sip-agent
 Recipe: https://voiceaibuilder.dev/cookbook/agent-to-agent-sip  
 Project: https://voiceaibuilder.dev/projects/agent-to-agent-sip
 
-- Prerequisites: Two agents, two SIP endpoints and a bounded conversation.
-- Expected result: Two agents complete a bounded SIP conversation without a loop.
+- Prerequisites: Use two agent configurations, two SIP addresses or test endpoints, a caller path and a strict conversation goal. Start on FWD or another controlled Internet voice path before adding public telephone numbers. Give each agent a name and one responsibility.
+- Expected result: The agents establish two SIP call legs, exchange the requested information, handle one clarification and end under the defined rule. The call does not loop, talk over itself forever or continue after a terminal state.
 - Next experiment: [Move a caller from an agent to a person without making them start over](https://voiceaibuilder.dev/cookbook/sip-handoff)
 
 ### Move a caller from an agent to a person without making them start over
@@ -90,8 +90,8 @@ Project: https://voiceaibuilder.dev/projects/agent-to-agent-sip
 Recipe: https://voiceaibuilder.dev/cookbook/sip-handoff  
 Project: https://voiceaibuilder.dev/projects/sip-handoff
 
-- Prerequisites: An inbound agent, a human SIP endpoint and a handoff rule.
-- Expected result: The caller reaches a person without starting the story again.
+- Prerequisites: Use two SIP endpoints or a controlled FWD path, one agent, a reason for calling and a short context record. The destination may be another agent, an open-source SIP client or a human endpoint. Keep the first transfer inside the test environment.
+- Expected result: The caller hears a clear handoff message, the destination receives the call and the next handler receives the approved context. When transfer fails, the agent offers a message, retry or another destination instead of leaving silence.
 - Next experiment: [Bridge a browser to SIP](https://voiceaibuilder.dev/cookbook/bridge-a-browser-to-sip)
 
 ### Build a transfer and escalation flow
@@ -163,7 +163,7 @@ Recipe: https://voiceaibuilder.dev/cookbook/ten-difficult-callers
 Project: https://voiceaibuilder.dev/projects/ten-difficult-callers
 
 - Prerequisites: An agent, ten caller situations and a simple scorecard.
-- Expected result: You have a repeatable way to challenge an agent and identify the next improvement.
+- Expected result: The agent does not need to satisfy every caller request. It should recognize the situation, explain what it can do, ask a useful follow-up, hand off or end cleanly. It should never invent a tool result or trap the caller in a loop.
 - Next experiment: [Find the latency in the call](https://voiceaibuilder.dev/cookbook/latency-detective)
 
 ### Browser to SIP

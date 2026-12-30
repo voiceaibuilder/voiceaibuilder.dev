@@ -54,7 +54,7 @@ Recipe: https://voiceaibuilder.dev/cookbook/browser-fwd-rvoip
 Project: https://voiceaibuilder.dev/projects/browser-fwd-rvoip
 
 - Prerequisites: A terminal, Chrome, a FWD account and a second FWD address.
-- Expected result: The person or agent at the second FWD address answers and both sides hear each other.
+- Expected result: The browser should place the call to the selected FWD identity. When the second endpoint answers, you should hear audio in both directions. The browser should show a connection state and the call should stop when you end it or close the page. The result proves a browser, bridge, SIP path and FWD endpoint can work together. It does not prove that every browser, network, codec or agent path will behave the same way.
 - Next experiment: [Put a Vapi agent on a SIP address and call it](https://voiceaibuilder.dev/cookbook/vapi-sip-agent)
 
 ### Browser to SIP
