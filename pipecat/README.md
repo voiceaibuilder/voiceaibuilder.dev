@@ -58,7 +58,6 @@ Recipe: https://voiceaibuilder.dev/cookbook/build-with-pipecat
 Project: https://voiceaibuilder.dev/projects/build-with-pipecat
 
 - Prerequisites: Use a desktop or laptop, a project folder, a code editor, a terminal and a microphone or headset. You will need Python in a supported version, a model provider, speech services and a browser transport. Start with the official quickstart and pin the versions you use in the project.
-- Expected result: A passing build is one you can explain.
 - Next experiment: [Browser to SIP](https://voiceaibuilder.dev/cookbook/browser-to-sip)
 
 ## License
