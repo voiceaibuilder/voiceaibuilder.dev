@@ -1,36 +1,59 @@
-# FreeSWITCH bridges
+# A small FreeSWITCH bridge
 
-## Run
+A FreeSWITCH SIP edge on this computer only: SIP over UDP, WS and WSS, two local users and one agent route. Passwords are generated at each start.
+
+## Supported systems
+
+Node.js 22 or newer with FreeSWITCH installed. Tested on macOS. Linux is untested.
+
+## Prerequisites
+
+Node.js 22 or newer and FreeSWITCH installed.
+
+## Commands
 
 ```sh
+cd freeswitch-bridge
 node bridge.mjs
 ```
 
-## Mock mode
+## Configuration
 
-There is no mock mode: it starts a real FreeSWITCH on this computer.
-
-## Replaceable connection points
-
-- users 1000 and 1001, and the `agent` route (point it at ../sip-agent/relay.mjs to reach an account)
-- `BIND`, `AGENT_ADDR`, `BRIDGE_PASSWORD`
+`.env.example` lists `BIND`, `AGENT_ADDR` and `BRIDGE_PASSWORD`.
 
 ## Expected result
 
-SIP on 127.0.0.1:5090, WS on 5066, WSS on 7443. A wrong password is refused.
+SIP on 127.0.0.1:5090, WS on 5066 and WSS on 7443. A wrong password is refused.
 
-## Reset instructions
+Ctrl-C removes the configuration, certificate and logs.
 
-Ctrl-C. Configuration, certificate and logs are removed.
+## Tests
 
-## Setup
+```sh
+cd freeswitch-bridge && node test.mjs
+```
 
-Node 22 or newer and FreeSWITCH installed.
+Offline: the script parses. Starting it is the real check, and it needs FreeSWITCH.
 
-## Recipe
+## Troubleshooting
 
-https://voiceaibuilder.dev/cookbook/freeswitch-bridge
+- `freeswitch: command not found`: install FreeSWITCH first.
+- A port is in use: stop the other service on 5090, 5066 or 7443.
+- A wrong password is refused: copy the one printed at start.
+
+## Recipes and projects
+
+### Build a FreeSWITCH voice bridge
+
+Recipe: https://voiceaibuilder.dev/cookbook/freeswitch-bridge  
+Project: https://voiceaibuilder.dev/projects/freeswitch-bridge
+
+- Prerequisites: A FreeSWITCH installation, a browser or SIP client and a controlled endpoint.
+- Expected result: The selected endpoints can call through the bridge and the builder can explain each segment.
+- Next experiment: [Add an AI extension to FreePBX](https://voiceaibuilder.dev/cookbook/freepbx-ai-extension)
 
 ## License
 
-Code: MIT. Documentation: CC BY 4.0. See the LICENSE files at the top of the repository.
+Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
+
+More at https://voiceaibuilder.dev

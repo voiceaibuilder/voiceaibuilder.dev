@@ -1,0 +1,11 @@
+name: first_scenario
+scenarios:
+  - name: first_scenario
+    turns:
+      - expect:
+          - event: response
+            eval: "the bot opens with a greeting or an offer to help"
+      - user: "What day comes after Friday?"
+        expect:
+          - event: response
+            eval: "the response says Saturday"

@@ -1,20 +1,25 @@
 # VoiceAIBuilder Kitchen
 
-Starter code for the recipes at https://voiceaibuilder.dev. Pick a folder, read its README, and reach a first result before you change anything.
+Starter code for the recipes and projects at https://voiceaibuilder.dev.
 
-Recipe work needs a desktop or laptop with a terminal. Each folder says what else to install, what you should expect and which recipe it belongs to.
+Pick a folder, read its README and run its test before you change anything. The test tells you the code is whole on your computer. The expected result tells you the call works. Those are two different things, and you want both.
 
-| Folder | What it is | Recipe |
+Recipe work needs a desktop or laptop with a terminal.
+
+| Folder | What it is | Start here |
 |---|---|---|
-| [sip-agent](sip-agent) | An agent and a caller over SIP, with call flows | [Vapi SIP agent](https://voiceaibuilder.dev/cookbook/vapi-sip-agent) |
-| [voip3-gateway](voip3-gateway) | Call from your browser through rvoip | [Browser to FWD](https://voiceaibuilder.dev/cookbook/browser-fwd-rvoip) |
-| [vapi-bridge](vapi-bridge) | Let a Vapi agent answer your FWD number | [FWD to Vapi](https://voiceaibuilder.dev/cookbook/fwd-to-vapi) |
-| [freeswitch-bridge](freeswitch-bridge) | A small FreeSWITCH bridge | [FreeSWITCH bridge](https://voiceaibuilder.dev/cookbook/freeswitch-bridge) |
-| [baresip](baresip) | Call a SIP agent with baresip | [Inbound SIP agent](https://voiceaibuilder.dev/cookbook/inbound-sip-agent) |
-| [vcon](vcon) | Make and check a vCon | [vCon call journal](https://voiceaibuilder.dev/cookbook/vcon-call-journal) |
-| [scorecards](scorecards) | Blank test scorecards | [Ten difficult callers](https://voiceaibuilder.dev/cookbook/ten-difficult-callers) |
-| [event-outbound](event-outbound) | An allowlist guard for hackathon test calls | [Host a hackathon](https://voiceaibuilder.dev/hackathons/host) |
+| [sip-agent](sip-agent) | An agent and a caller over SIP, with call flows | [recipe](https://voiceaibuilder.dev/cookbook/vapi-sip-agent) |
+| [voip3-gateway](voip3-gateway) | Call from your browser through rvoip | [recipe](https://voiceaibuilder.dev/cookbook/browser-fwd-rvoip) |
+| [vapi-bridge](vapi-bridge) | Let a Vapi agent answer your FWD number | [recipe](https://voiceaibuilder.dev/cookbook/fwd-to-vapi) |
+| [freeswitch-bridge](freeswitch-bridge) | A small FreeSWITCH bridge | [recipe](https://voiceaibuilder.dev/cookbook/freeswitch-bridge) |
+| [baresip](baresip) | Call a SIP agent with baresip | [recipe](https://voiceaibuilder.dev/cookbook/inbound-sip-agent) |
+| [vcon](vcon) | Inspect and check a vCon | [recipe](https://voiceaibuilder.dev/cookbook/vcon-call-journal) |
+| [pipecat](pipecat) | A first Pipecat scenario | [recipe](https://voiceaibuilder.dev/cookbook/pipecat-voice-pipeline) |
+| [scorecards](scorecards) | Blank test scorecards | [recipe](https://voiceaibuilder.dev/cookbook/ten-difficult-callers) |
+| [event-outbound](event-outbound) | An allowlist guard for hackathon test calls | [host a hackathon](https://voiceaibuilder.dev/hackathons/host) |
+
+Projects to build with this code: https://voiceaibuilder.dev/projects
 
 Code is MIT licensed (LICENSE). Documentation is CC BY 4.0 (LICENSE-docs). Third-party notices are in THIRD-PARTY-NOTICES.md.
 
-VoiceAIBuilder was conceived by Jeff Pulver and is updated daily with help from its AI community.
+VoiceAIBuilder.dev was developed by Jeff Pulver and is part of the pulver.com family of projects: https://www.pulver.com/

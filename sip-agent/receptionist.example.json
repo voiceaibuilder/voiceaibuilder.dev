@@ -1,0 +1,9 @@
+{
+  "business": "the demo shop",
+  "greeting": "Hello, this is the demo receptionist. How can I help you?",
+  "goals": [
+    { "goal": "opening hours", "answer": "We are open nine to five, Monday to Friday." },
+    { "goal": "book an appointment", "answer": "book" }
+  ],
+  "fallback": "I can take a message or get you a person. Which would you like?"
+}

@@ -1,0 +1,12 @@
+{
+  "vcon": "0.5.0",
+  "uuid": "01930000-0000-8000-8000-000000000001",
+  "created_at": "2027-01-05T15:00:00Z",
+  "subject": "Move a booking",
+  "parties": [{ "name": "Sample Caller" }, { "name": "Demo receptionist" }],
+  "sessions": [{ "start": "2027-01-05T15:00:00Z", "parties": [0, 1], "dialog": [0] }],
+  "dialog": [{ "type": "text", "start": "2027-01-05T15:00:00Z", "parties": 0,
+               "mediatype": "text/plain", "encoding": "none", "body": "Can I move my table to 7 on Friday?" }],
+  "analysis": [{ "type": "summary", "dialog": 0, "vendor": "sample", "mediatype": "text/plain",
+                 "encoding": "none", "body": "Caller wants the Friday booking moved to 7." }]
+}

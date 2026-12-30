@@ -1,19 +1,56 @@
-# Test Kitchen scorecards
+# Blank test scorecards
 
-Blank templates. Write what you expected, what happened, and whether it passed.
+Write what you expected, what happened and whether it passed.
 
-## Setup
+## Supported systems
 
-A text editor. No software is needed.
+A text editor. The offline check uses Node.js 22 or newer.
+
+## Prerequisites
+
+A text editor.
+
+## Commands
+
+```sh
+cp scorecards/scorecard.json my-first-test.json
+```
+
+## Configuration
+
+`scorecard.json` is one blank card. `ten-callers.json` lists the ten.
 
 ## Expected result
 
 A filled scorecard says what you expected, what happened and whether it passed.
 
-## Recipe
+`ten-callers.json` lists ten difficult callers to try.
 
-https://voiceaibuilder.dev/cookbook/ten-difficult-callers
+## Tests
+
+```sh
+cd scorecards && node test.mjs
+```
+
+Offline: both files are valid JSON and there are ten callers.
+
+## Troubleshooting
+
+- The file will not parse after editing: check for a missing comma or quote.
+
+## Recipes and projects
+
+### Test the agent with people who do not follow the script
+
+Recipe: https://voiceaibuilder.dev/cookbook/ten-difficult-callers  
+Project: https://voiceaibuilder.dev/projects/ten-difficult-callers
+
+- Prerequisites: An agent, ten caller situations and a simple scorecard.
+- Expected result: You have a repeatable way to challenge an agent and identify the next improvement.
+- Next experiment: [Find the latency in the call](https://voiceaibuilder.dev/cookbook/latency-detective)
 
 ## License
 
-Code: MIT. Documentation: CC BY 4.0. See the LICENSE files at the top of the repository.
+Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
+
+More at https://voiceaibuilder.dev

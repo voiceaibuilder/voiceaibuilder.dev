@@ -1,38 +1,59 @@
-# baresip agent endpoints
+# Call a SIP agent with baresip
 
-## Run
+Calls a SIP address with baresip, plays `question.wav` and writes what it hears to `answer.wav`.
+
+## Supported systems
+
+baresip on macOS. Other systems need `BARESIP_MODULES` set and are untested.
+
+## Prerequisites
+
+baresip (`brew install baresip`), an 8 kHz mono WAV file and a SIP agent to call.
+
+## Commands
 
 ```sh
 # start the agent with SIP_HOST set to this computer's network address
 ./call.sh sip:agent@192.168.1.20:5070 question.wav
 ```
 
-## Mock mode
+## Configuration
 
-There is no mock mode: baresip places a real call.
-
-## Replaceable connection points
-
-- the address to call and the WAV file
-- `BARESIP_MODULES`, `SECONDS_TO_RUN`
+`.env.example` lists `BARESIP_MODULES` and `SECONDS_TO_RUN`.
 
 ## Expected result
 
-answer.wav holds what the other end said.
+`answer.wav` holds what the other end said.
 
-## Reset instructions
+Ctrl-C removes the temporary configuration.
 
-Ctrl-C. The temporary configuration is removed.
+## Tests
 
-## Setup
+```sh
+cd baresip && node test.mjs
+```
 
-baresip installed (on a Mac: `brew install baresip`), a WAV file (8 kHz mono) and a SIP agent to call.
+Offline: the script parses and baresip is found. Placing the call is the real check.
 
-## Recipe
+## Troubleshooting
 
-https://voiceaibuilder.dev/kits
-https://voiceaibuilder.dev/cookbook/inbound-sip-agent
+- `Network is unreachable` with 127.0.0.1: use this computer's network address and start the agent with `SIP_HOST` set to it.
+- `answer.wav` is empty: the question file must be 8 kHz mono.
+- Modules not found: set `BARESIP_MODULES`.
+
+## Recipes and projects
+
+### Build an inbound SIP agent
+
+Recipe: https://voiceaibuilder.dev/cookbook/inbound-sip-agent  
+Project: https://voiceaibuilder.dev/projects/inbound-sip-agent
+
+- Prerequisites: An agent, a SIP address and a caller endpoint.
+- Expected result: The agent answers an inbound SIP call and handles one defined request.
+- Next experiment: [Build an outbound SIP agent](https://voiceaibuilder.dev/cookbook/outbound-sip-agent)
 
 ## License
 
-Code: MIT. Documentation: CC BY 4.0. See the LICENSE files at the top of the repository.
+Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
+
+More at https://voiceaibuilder.dev

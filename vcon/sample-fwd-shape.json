@@ -1,0 +1,16 @@
+{
+  "vcon": "0.0.1",
+  "uuid": "01930000-0000-8000-8000-000000000002",
+  "parties": [
+    { "tel": "#67144", "name": "Test line" },
+    { "tel": "#00000", "name": "Sample Builder" }
+  ],
+  "dialog": [
+    { "type": "recording", "start": "2027-01-05T15:00:00Z", "parties": [1, 0],
+      "duration": 44, "mediatype": "audio/mpeg", "url": "https://example.com/sample.mp3" }
+  ],
+  "analysis": [
+    { "type": "transcript", "dialog": 0,
+      "body": [ { "start": 12.5, "end": 14.0, "speaker": 1, "text": "Testing my new softphone." } ] }
+  ]
+}

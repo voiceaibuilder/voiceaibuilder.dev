@@ -1,44 +1,218 @@
-# agent endpoints over SIP
+# An agent and a caller over SIP, with call flows
 
-## Run
+A SIP voice agent you can read: it listens, answers from a small rule brain and speaks. Replace `brain()`, `speak()` or `transcribe()` in `agent.mjs`.
+
+## Supported systems
+
+Node.js 22 or newer. Tested on macOS with `say` and whisper.cpp. Linux with `espeak-ng` is untested.
+
+## Prerequisites
+
+Node.js 22 or newer. For speech: `say` on a Mac or `espeak-ng`, and whisper.cpp (`whisper-cli`) with a model file.
+
+## Commands
 
 ```sh
 export WHISPER_MODEL=/path/to/ggml-base.en.bin
 SIP_HOST=127.0.0.1 SIP_PORT=5070 node run.mjs answer
+# in a second terminal
 SIP_HOST=127.0.0.1 SIP_USER=caller node run.mjs call sip:agent@127.0.0.1:5070
+# or type to the agent: no network, no audio, not a call
+node run.mjs mock
 ```
 
-## Call flows
+## Configuration
 
-`FLOW=intake`, `booking`, `reminder`, `transfer` or `receptionist`. The receptionist reads `receptionist.json` from `FLOW_DIR`, the file a template on the site exports.
-
-## Mock mode
-
-`node run.mjs mock` — no network and no audio. A mock run is not a call.
-
-## Replaceable connection points
-
-- `brain()` in agent.mjs
-- `speak()` and `transcribe()` in agent.mjs
-- SIP account: .env.example
+`.env.example` lists every setting. `receptionist.example.json` is the receptionist's words: copy it to `receptionist.json` and edit it.
 
 ## Expected result
 
-A1041 is shipped and A1042 is processing.
+The caller hears that sample order A1041 is shipped and A1042 is processing.
 
-## Reset instructions
+`FLOW=intake`, `booking`, `reminder`, `transfer` or `receptionist` changes what the agent does. Stop each process with Ctrl-C.
 
-Stop each process with Ctrl-C.
+## Tests
 
-## Setup
+```sh
+cd sip-agent && node test.mjs
+```
 
-Node 22 or newer. Speech uses `say` on a Mac or `espeak-ng` elsewhere, and whisper.cpp (`whisper-cli`) with a model file. Unzip or clone so that `sip-agent/` sits beside any bridge kit that uses it.
+Offline: order answers, each call flow, one booking not made twice and the vCon shape. With `WHISPER_MODEL` set it also places one call from this computer to itself.
 
-## Recipe
+## Troubleshooting
 
-https://voiceaibuilder.dev/cookbook/vapi-sip-agent
-https://voiceaibuilder.dev/cookbook/inbound-sip-agent
+- `unknown FLOW`: use intake, booking, reminder, transfer or receptionist.
+- Nothing is transcribed: check that `WHISPER_MODEL` points to a model file.
+- `registration failed`: check `SIP_SERVER`, `SIP_USER` and `SIP_PASSWORD`, then stop any other client using that identity.
+- The call connects and you hear nothing: set `STUN_SERVER` for an account call, or `SIP_HOST=127.0.0.1` for a local one.
+- `EADDRINUSE`: another process holds the port. Choose a different `SIP_PORT`.
+
+## Recipes and projects
+
+### Put a Vapi agent on a SIP address and call it
+
+Recipe: https://voiceaibuilder.dev/cookbook/vapi-sip-agent  
+Project: https://voiceaibuilder.dev/projects/vapi-sip-agent
+
+- Prerequisites: A Vapi account, an assistant and a SIP client.
+- Expected result: The caller reaches the Vapi agent through SIP.
+- Next experiment: [Let a Vapi agent answer your FWD number](https://voiceaibuilder.dev/cookbook/fwd-to-vapi)
+
+### Build an inbound SIP agent
+
+Recipe: https://voiceaibuilder.dev/cookbook/inbound-sip-agent  
+Project: https://voiceaibuilder.dev/projects/inbound-sip-agent
+
+- Prerequisites: An agent, a SIP address and a caller endpoint.
+- Expected result: The agent answers an inbound SIP call and handles one defined request.
+- Next experiment: [Build an outbound SIP agent](https://voiceaibuilder.dev/cookbook/outbound-sip-agent)
+
+### Build an outbound SIP agent
+
+Recipe: https://voiceaibuilder.dev/cookbook/outbound-sip-agent  
+Project: https://voiceaibuilder.dev/projects/outbound-sip-agent
+
+- Prerequisites: An agent, a permitted destination endpoint and an outbound route.
+- Expected result: The agent starts a controlled call, states its purpose and ends cleanly.
+- Next experiment: [Let two voice agents call each other through SIP](https://voiceaibuilder.dev/cookbook/agent-to-agent-sip)
+
+### Let two voice agents call each other through SIP
+
+Recipe: https://voiceaibuilder.dev/cookbook/agent-to-agent-sip  
+Project: https://voiceaibuilder.dev/projects/agent-to-agent-sip
+
+- Prerequisites: Two agents, two SIP endpoints and a bounded conversation.
+- Expected result: Two agents complete a bounded SIP conversation without a loop.
+- Next experiment: [Move a caller from an agent to a person without making them start over](https://voiceaibuilder.dev/cookbook/sip-handoff)
+
+### Move a caller from an agent to a person without making them start over
+
+Recipe: https://voiceaibuilder.dev/cookbook/sip-handoff  
+Project: https://voiceaibuilder.dev/projects/sip-handoff
+
+- Prerequisites: An inbound agent, a human SIP endpoint and a handoff rule.
+- Expected result: The caller reaches a person without starting the story again.
+- Next experiment: [Bridge a browser to SIP](https://voiceaibuilder.dev/cookbook/bridge-a-browser-to-sip)
+
+### Build a transfer and escalation flow
+
+Recipe: https://voiceaibuilder.dev/cookbook/transfer-escalation  
+Project: https://voiceaibuilder.dev/projects/transfer-escalation
+
+- Prerequisites: An agent, a human endpoint and a clear escalation rule.
+- Expected result: The caller reaches a person with context and a clear fallback if nobody answers.
+- Next experiment: [Call an Internet voice endpoint from your browser](https://voiceaibuilder.dev/cookbook/browser-fwd-rvoip)
+
+### Build a voice intake flow
+
+Recipe: https://voiceaibuilder.dev/cookbook/voice-intake  
+Project: https://voiceaibuilder.dev/projects/voice-intake
+
+- Prerequisites: An agent, one intake goal and a safe record.
+- Expected result: The agent gathers a small amount of useful information and gives the caller a clear next action.
+- Next experiment: [Build a booking agent](https://voiceaibuilder.dev/cookbook/booking-agent)
+
+### Build a booking agent
+
+Recipe: https://voiceaibuilder.dev/cookbook/booking-agent  
+Project: https://voiceaibuilder.dev/projects/booking-agent
+
+- Prerequisites: An agent, a test calendar and a booking rule.
+- Expected result: The caller receives a clear choice and a confirmed result or a human handoff.
+- Next experiment: [Build a reminder or survey agent](https://voiceaibuilder.dev/cookbook/reminder-survey-agent)
+
+### Build a reminder or survey agent
+
+Recipe: https://voiceaibuilder.dev/cookbook/reminder-survey-agent  
+Project: https://voiceaibuilder.dev/projects/reminder-survey-agent
+
+- Prerequisites: An agent, a test caller and one short question set.
+- Expected result: The agent completes a small reminder or survey and ends cleanly.
+- Next experiment: [Build a transfer and escalation flow](https://voiceaibuilder.dev/cookbook/transfer-escalation)
+
+### Find the latency in the call
+
+Recipe: https://voiceaibuilder.dev/cookbook/latency-detective  
+Project: https://voiceaibuilder.dev/projects/latency-detective
+
+- Prerequisites: A call trace or timing worksheet and one repeatable call.
+- Expected result: You can describe where the response delay comes from instead of calling every delay latency.
+- Next experiment: [Survive interruption and barge-in](https://voiceaibuilder.dev/cookbook/interruption-and-barge-in)
+
+### Survive interruption and barge-in
+
+Recipe: https://voiceaibuilder.dev/cookbook/interruption-and-barge-in  
+Project: https://voiceaibuilder.dev/projects/interruption-and-barge-in
+
+- Prerequisites: An agent with interruption handling and a short test script.
+- Expected result: The agent handles an interruption without forcing the caller to start over.
+- Next experiment: [Reconnect after a dropped call](https://voiceaibuilder.dev/cookbook/reconnect-after-drop)
+
+### Reconnect after a dropped call
+
+Recipe: https://voiceaibuilder.dev/cookbook/reconnect-after-drop  
+Project: https://voiceaibuilder.dev/projects/reconnect-after-drop
+
+- Prerequisites: A controlled endpoint, a reconnect rule and a small call record.
+- Expected result: The builder can explain what happens after a dropped call and how the system recovers.
+- Next experiment: [Build a FreeSWITCH voice bridge](https://voiceaibuilder.dev/cookbook/freeswitch-bridge)
+
+### Test the agent with people who do not follow the script
+
+Recipe: https://voiceaibuilder.dev/cookbook/ten-difficult-callers  
+Project: https://voiceaibuilder.dev/projects/ten-difficult-callers
+
+- Prerequisites: An agent, ten caller situations and a simple scorecard.
+- Expected result: You have a repeatable way to challenge an agent and identify the next improvement.
+- Next experiment: [Find the latency in the call](https://voiceaibuilder.dev/cookbook/latency-detective)
+
+### Browser to SIP
+
+Recipe: https://voiceaibuilder.dev/cookbook/browser-to-sip  
+Project: https://voiceaibuilder.dev/projects/browser-to-sip
+
+- Prerequisites: A browser, a microphone, a SIP endpoint and a browser-to-SIP bridge.
+- Expected result: A browser caller reaches a SIP endpoint and the call has a clear path from microphone to speaker.
+- Next experiment: [Let two voice agents call each other through SIP](https://voiceaibuilder.dev/cookbook/agent-to-agent-sip)
+
+### Create a vCon call journal
+
+Recipe: https://voiceaibuilder.dev/cookbook/vcon-call-journal  
+Project: https://voiceaibuilder.dev/projects/vcon-call-journal
+
+- Prerequisites: A completed test call, a vCon starter and a safe sample.
+- Expected result: You have a portable conversation record that another approved step can understand.
+- Next experiment: [Test the agent with people who do not follow the script](https://voiceaibuilder.dev/cookbook/ten-difficult-callers)
+
+### Build an agent that answers, routes and remembers one detail
+
+Recipe: https://voiceaibuilder.dev/cookbook/receptionist  
+Project: https://voiceaibuilder.dev/projects/receptionist
+
+- Prerequisites: Choose a voice agent platform or framework, a caller endpoint, a short greeting, three caller intents and one fallback. Start with a browser or SIP endpoint. You do not need a public telephone number for this recipe.
+- Expected result: The agent greets the caller, understands one of the defined requests, gives the approved answer, routes or takes a message and explains its fallback. The agent does not invent an answer, repeat a question forever or pretend that a failed tool succeeded.
+- Next experiment: [Give the agent one safe way to do useful work](https://voiceaibuilder.dev/cookbook/connect-a-tool)
+
+### Bridge a browser to SIP
+
+Recipe: https://voiceaibuilder.dev/cookbook/bridge-a-browser-to-sip  
+Project: https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip
+
+- Prerequisites: A browser, a secure bridge, a SIP endpoint and microphone access.
+- Expected result: The browser and SIP endpoint can exchange audio through the bridge.
+- Next experiment: [Create a vCon call journal](https://voiceaibuilder.dev/cookbook/vcon-call-journal)
+
+### Build a FreeSWITCH voice bridge
+
+Recipe: https://voiceaibuilder.dev/cookbook/freeswitch-bridge  
+Project: https://voiceaibuilder.dev/projects/freeswitch-bridge
+
+- Prerequisites: A FreeSWITCH installation, a browser or SIP client and a controlled endpoint.
+- Expected result: The selected endpoints can call through the bridge and the builder can explain each segment.
+- Next experiment: [Add an AI extension to FreePBX](https://voiceaibuilder.dev/cookbook/freepbx-ai-extension)
 
 ## License
 
-Code: MIT. Documentation: CC BY 4.0. See the LICENSE files at the top of the repository.
+Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
+
+More at https://voiceaibuilder.dev
