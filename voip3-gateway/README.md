@@ -44,7 +44,7 @@ Offline: the files are present, the scripts parse and a missing setting is repor
 - `set RELAY_TO in voip3-gateway/.env`: fill in the setting named.
 - The page connects and the other side never rings: check the FWD values and that only one client is using that identity.
 - No audio from the browser: allow the microphone and use http://127.0.0.1, not another address.
-- The page has no keypad. It can reach the test line 67144 but cannot press pound, so work the test line from a softphone.
+- The page has no keypad.
 
 ## Recipes and projects
 

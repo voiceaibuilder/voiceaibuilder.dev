@@ -52,13 +52,13 @@ Offline: the files are present and the example settings hold no keys. The real c
 
 ## Recipes and projects
 
-### Build a voice pipeline with Pipecat
+### Build a voice pipeline you can see
 
-Recipe: https://voiceaibuilder.dev/cookbook/pipecat-voice-pipeline  
-Project: https://voiceaibuilder.dev/projects/pipecat-voice-pipeline
+Recipe: https://voiceaibuilder.dev/cookbook/build-with-pipecat  
+Project: https://voiceaibuilder.dev/projects/build-with-pipecat
 
-- Prerequisites: Python 3.11 to 3.14, the uv package manager, a terminal, a microphone and API keys for Deepgram, OpenAI and Cartesia. For the test step, Ollama with the gemma4:12b model.
-- Expected result: A voice bot answers you in the browser and stops speaking when you talk over it.
+- Prerequisites: Use a desktop or laptop, a project folder, a code editor, a terminal and a microphone or headset. You will need Python in a supported version, a model provider, speech services and a browser transport. Start with the official quickstart and pin the versions you use in the project.
+- Expected result: A passing build is one you can explain.
 - Next experiment: [Browser to SIP](https://voiceaibuilder.dev/cookbook/browser-to-sip)
 
 ## License

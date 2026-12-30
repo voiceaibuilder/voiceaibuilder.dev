@@ -14,7 +14,7 @@ Recipe work needs a desktop or laptop with a terminal.
 | [freeswitch-bridge](freeswitch-bridge) | A small FreeSWITCH bridge | [recipe](https://voiceaibuilder.dev/cookbook/freeswitch-bridge) |
 | [baresip](baresip) | Call a SIP agent with baresip | [recipe](https://voiceaibuilder.dev/cookbook/inbound-sip-agent) |
 | [vcon](vcon) | Inspect and check a vCon | [recipe](https://voiceaibuilder.dev/cookbook/vcon-call-journal) |
-| [pipecat](pipecat) | A first Pipecat scenario | [recipe](https://voiceaibuilder.dev/cookbook/pipecat-voice-pipeline) |
+| [pipecat](pipecat) | A first Pipecat scenario | [recipe](https://voiceaibuilder.dev/cookbook/build-with-pipecat) |
 | [scorecards](scorecards) | Blank test scorecards | [recipe](https://voiceaibuilder.dev/cookbook/ten-difficult-callers) |
 | [event-outbound](event-outbound) | An allowlist guard for hackathon test calls | [host a hackathon](https://voiceaibuilder.dev/hackathons/host) |
 
