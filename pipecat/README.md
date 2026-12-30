@@ -57,7 +57,8 @@ Offline: the files are present and the example settings hold no keys. The real c
 Recipe: https://voiceaibuilder.dev/cookbook/build-with-pipecat  
 Project: https://voiceaibuilder.dev/projects/build-with-pipecat
 
-- Prerequisites: Use a desktop or laptop, a project folder, a code editor, a terminal and a microphone or headset. You will need Python in a supported version, a model provider, speech services and a browser transport. Start with the official quickstart and pin the versions you use in the project.
+- Prerequisites: A desktop or laptop, a project folder, a code editor, a terminal, Python in a supported version, a microphone or headset, a model provider, speech services and a browser transport.
+- Expected result: The browser agent speaks, answers one bounded question and gives you enough evidence to explain the pipeline from microphone to speaker.
 - Next experiment: [Browser to SIP](https://voiceaibuilder.dev/cookbook/browser-to-sip)
 
 ## License
