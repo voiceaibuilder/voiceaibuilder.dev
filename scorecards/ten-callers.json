@@ -2,61 +2,61 @@
   "synthetic": true,
   "scenarios": [
     {
-      "scenario": "The caller pauses in the middle of a thought.",
+      "scenario": "Interruption",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller interrupts the agent.",
+      "scenario": "Wrong name",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller changes the requested day.",
+      "scenario": "Number",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller uses a word the system recognizes incorrectly.",
+      "scenario": "Silence",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller asks the same question twice.",
+      "scenario": "\"Stop\"",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller asks for a person.",
+      "scenario": "Emergency",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller asks for something outside the agent\u2019s rules.",
+      "scenario": "Unknown request",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller goes silent.",
+      "scenario": "Angry caller",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "A tool returns no answer.",
+      "scenario": "Background noise",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "The caller changes the answer after confirmation.",
+      "scenario": "Human handoff",
       "expected": null,
       "observed": null,
       "result": null
