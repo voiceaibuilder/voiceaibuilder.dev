@@ -45,6 +45,7 @@ If you cannot hear anything, allow microphone access and check your speakers or 
 ## Recipes and projects
 
 Project: https://voiceaiforthecurious.com/build/first-browser-voice-agent/  
+Recipe ID: R-001  
 Recipe: https://voiceaibuilder.dev/cookbook/your-first-voice-agent
 
 ## License

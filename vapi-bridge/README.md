@@ -47,6 +47,7 @@ Offline: the script parses and names the first missing setting. It does not call
 
 ### Let a Vapi agent answer your FWD number
 
+Recipe ID: R-025  
 Recipe: https://voiceaibuilder.dev/cookbook/fwd-to-vapi  
 Project: https://voiceaibuilder.dev/projects/fwd-to-vapi
 
@@ -56,6 +57,7 @@ Project: https://voiceaibuilder.dev/projects/fwd-to-vapi
 
 ### Call your Vapi agent from a browser over FWD
 
+Recipe ID: R-026  
 Recipe: https://voiceaibuilder.dev/cookbook/browser-fwd-vapi  
 Project: https://voiceaibuilder.dev/projects/browser-fwd-vapi
 

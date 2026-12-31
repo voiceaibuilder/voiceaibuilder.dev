@@ -50,6 +50,7 @@ Offline: the files are present, the scripts parse and a missing setting is repor
 
 ### Call an Internet voice endpoint from your browser
 
+Recipe ID: R-023  
 Recipe: https://voiceaibuilder.dev/cookbook/browser-fwd-rvoip  
 Project: https://voiceaibuilder.dev/projects/browser-fwd-rvoip
 
@@ -59,15 +60,17 @@ Project: https://voiceaibuilder.dev/projects/browser-fwd-rvoip
 
 ### Browser to SIP
 
+Recipe ID: R-004  
 Recipe: https://voiceaibuilder.dev/cookbook/browser-to-sip  
 Project: https://voiceaibuilder.dev/projects/browser-to-sip
 
 - Prerequisites: A browser, a microphone, a SIP endpoint and a browser-to-SIP bridge.
 - Expected result: A browser caller reaches a SIP endpoint and the call has a clear path from microphone to speaker.
-- Next experiment: [Let two voice agents call each other through SIP](https://voiceaibuilder.dev/cookbook/agent-to-agent-sip)
+- Next experiment: [Let two agents talk](https://voiceaibuilder.dev/cookbook/let-two-agents-talk)
 
 ### Bridge a browser to SIP
 
+Recipe ID: R-010  
 Recipe: https://voiceaibuilder.dev/cookbook/bridge-a-browser-to-sip  
 Project: https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip
 
@@ -77,6 +80,7 @@ Project: https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip
 
 ### Call your Vapi agent from a browser over FWD
 
+Recipe ID: R-026  
 Recipe: https://voiceaibuilder.dev/cookbook/browser-fwd-vapi  
 Project: https://voiceaibuilder.dev/projects/browser-fwd-vapi
 

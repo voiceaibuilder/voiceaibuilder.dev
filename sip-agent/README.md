@@ -86,6 +86,7 @@ Offline: order answers, each call flow, one booking not made twice and the vCon 
 
 ### Put a Vapi agent on a SIP address and call it
 
+Recipe ID: R-024  
 Recipe: https://voiceaibuilder.dev/cookbook/vapi-sip-agent  
 Project: https://voiceaibuilder.dev/projects/vapi-sip-agent
 
@@ -95,6 +96,7 @@ Project: https://voiceaibuilder.dev/projects/vapi-sip-agent
 
 ### Build an inbound SIP agent
 
+Recipe ID: R-006  
 Recipe: https://voiceaibuilder.dev/cookbook/inbound-sip-agent  
 Project: https://voiceaibuilder.dev/projects/inbound-sip-agent
 
@@ -104,6 +106,7 @@ Project: https://voiceaibuilder.dev/projects/inbound-sip-agent
 
 ### Build an outbound SIP agent
 
+Recipe ID: R-007  
 Recipe: https://voiceaibuilder.dev/cookbook/outbound-sip-agent  
 Project: https://voiceaibuilder.dev/projects/outbound-sip-agent
 
@@ -113,6 +116,7 @@ Project: https://voiceaibuilder.dev/projects/outbound-sip-agent
 
 ### Let two voice agents call each other through SIP
 
+Recipe ID: R-008  
 Recipe: https://voiceaibuilder.dev/cookbook/agent-to-agent-sip  
 Project: https://voiceaibuilder.dev/projects/agent-to-agent-sip
 
@@ -122,6 +126,7 @@ Project: https://voiceaibuilder.dev/projects/agent-to-agent-sip
 
 ### Move a caller from an agent to a person without making them start over
 
+Recipe ID: R-009  
 Recipe: https://voiceaibuilder.dev/cookbook/sip-handoff  
 Project: https://voiceaibuilder.dev/projects/sip-handoff
 
@@ -131,6 +136,7 @@ Project: https://voiceaibuilder.dev/projects/sip-handoff
 
 ### Build a transfer and escalation flow
 
+Recipe ID: R-022  
 Recipe: https://voiceaibuilder.dev/cookbook/transfer-escalation  
 Project: https://voiceaibuilder.dev/projects/transfer-escalation
 
@@ -140,6 +146,7 @@ Project: https://voiceaibuilder.dev/projects/transfer-escalation
 
 ### Build a voice intake flow
 
+Recipe ID: R-019  
 Recipe: https://voiceaibuilder.dev/cookbook/voice-intake  
 Project: https://voiceaibuilder.dev/projects/voice-intake
 
@@ -149,6 +156,7 @@ Project: https://voiceaibuilder.dev/projects/voice-intake
 
 ### Build a booking agent
 
+Recipe ID: R-020  
 Recipe: https://voiceaibuilder.dev/cookbook/booking-agent  
 Project: https://voiceaibuilder.dev/projects/booking-agent
 
@@ -158,6 +166,7 @@ Project: https://voiceaibuilder.dev/projects/booking-agent
 
 ### Build a reminder or survey agent
 
+Recipe ID: R-021  
 Recipe: https://voiceaibuilder.dev/cookbook/reminder-survey-agent  
 Project: https://voiceaibuilder.dev/projects/reminder-survey-agent
 
@@ -167,6 +176,7 @@ Project: https://voiceaibuilder.dev/projects/reminder-survey-agent
 
 ### Find the latency in the call
 
+Recipe ID: R-013  
 Recipe: https://voiceaibuilder.dev/cookbook/latency-detective  
 Project: https://voiceaibuilder.dev/projects/latency-detective
 
@@ -176,6 +186,7 @@ Project: https://voiceaibuilder.dev/projects/latency-detective
 
 ### Survive interruption and barge-in
 
+Recipe ID: R-014  
 Recipe: https://voiceaibuilder.dev/cookbook/interruption-and-barge-in  
 Project: https://voiceaibuilder.dev/projects/interruption-and-barge-in
 
@@ -185,6 +196,7 @@ Project: https://voiceaibuilder.dev/projects/interruption-and-barge-in
 
 ### Reconnect after a dropped call
 
+Recipe ID: R-015  
 Recipe: https://voiceaibuilder.dev/cookbook/reconnect-after-drop  
 Project: https://voiceaibuilder.dev/projects/reconnect-after-drop
 
@@ -194,6 +206,7 @@ Project: https://voiceaibuilder.dev/projects/reconnect-after-drop
 
 ### Test the agent with people who do not follow the script
 
+Recipe ID: R-012  
 Recipe: https://voiceaibuilder.dev/cookbook/ten-difficult-callers  
 Project: https://voiceaibuilder.dev/projects/ten-difficult-callers
 
@@ -203,15 +216,17 @@ Project: https://voiceaibuilder.dev/projects/ten-difficult-callers
 
 ### Browser to SIP
 
+Recipe ID: R-004  
 Recipe: https://voiceaibuilder.dev/cookbook/browser-to-sip  
 Project: https://voiceaibuilder.dev/projects/browser-to-sip
 
 - Prerequisites: A browser, a microphone, a SIP endpoint and a browser-to-SIP bridge.
 - Expected result: A browser caller reaches a SIP endpoint and the call has a clear path from microphone to speaker.
-- Next experiment: [Let two voice agents call each other through SIP](https://voiceaibuilder.dev/cookbook/agent-to-agent-sip)
+- Next experiment: [Let two agents talk](https://voiceaibuilder.dev/cookbook/let-two-agents-talk)
 
 ### Create a vCon call journal
 
+Recipe ID: R-011  
 Recipe: https://voiceaibuilder.dev/cookbook/vcon-call-journal  
 Project: https://voiceaibuilder.dev/projects/vcon-call-journal
 
@@ -230,6 +245,7 @@ Project: https://voiceaibuilder.dev/projects/receptionist
 
 ### Bridge a browser to SIP
 
+Recipe ID: R-010  
 Recipe: https://voiceaibuilder.dev/cookbook/bridge-a-browser-to-sip  
 Project: https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip
 
@@ -239,6 +255,7 @@ Project: https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip
 
 ### Build a FreeSWITCH voice bridge
 
+Recipe ID: R-016  
 Recipe: https://voiceaibuilder.dev/cookbook/freeswitch-bridge  
 Project: https://voiceaibuilder.dev/projects/freeswitch-bridge
 
@@ -254,6 +271,7 @@ Recipe: https://voiceaibuilder.dev/cookbook/add-a-vcon
 
 ### Let two agents talk
 
+Recipe ID: R-005  
 Recipe: https://voiceaibuilder.dev/cookbook/let-two-agents-talk
 
 - Expected result: The caller agent asks "What is your sample order number?" The receiving agent asks it back once. The caller agent answers 12345. The receiving agent says "Thanks. I have recorded sample order number 12345. This test is complete." The caller agent says "Thanks. The test is complete." and the call ends. Neither agent repeats a line.

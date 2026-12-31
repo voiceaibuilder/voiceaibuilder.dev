@@ -47,6 +47,7 @@ Offline: the sample is present, and a wrong name and a lost "not" are both caugh
 ## Recipes and projects
 
 Project: https://voiceaiforthecurious.com/build/hear-the-words/  
+Recipe ID: R-028  
 Recipe: https://voiceaibuilder.dev/cookbook/local-speech-recognition
 
 ## License

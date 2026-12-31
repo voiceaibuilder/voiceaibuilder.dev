@@ -56,6 +56,7 @@ Project: https://voiceaiforthecurious.com/build/open-source/
 
 ### Build a voice pipeline you can see
 
+Recipe ID: R-027  
 Recipe: https://voiceaibuilder.dev/cookbook/build-with-pipecat  
 Project: https://voiceaibuilder.dev/projects/build-with-pipecat
 

@@ -65,6 +65,7 @@ Offline: the inspector reads the sample and reports its parties, dialog and anal
 
 ### Create a vCon call journal
 
+Recipe ID: R-011  
 Recipe: https://voiceaibuilder.dev/cookbook/vcon-call-journal  
 Project: https://voiceaibuilder.dev/projects/vcon-call-journal
 
