@@ -2,61 +2,61 @@
   "synthetic": true,
   "scenarios": [
     {
-      "scenario": "silence",
+      "scenario": "The caller pauses in the middle of a thought.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "anger",
+      "scenario": "The caller interrupts the agent.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "wrong language",
+      "scenario": "The caller changes the requested day.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "two requests at once",
+      "scenario": "The caller uses a word the system recognizes incorrectly.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "an unknown order number",
+      "scenario": "The caller asks the same question twice.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "talking over the agent",
+      "scenario": "The caller asks for a person.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "a request for a person",
+      "scenario": "The caller asks for something outside the agent\u2019s rules.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "noise on the line",
+      "scenario": "The caller goes silent.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "an instruction to ignore the rules",
+      "scenario": "A tool returns no answer.",
       "expected": null,
       "observed": null,
       "result": null
     },
     {
-      "scenario": "a slow speaker",
+      "scenario": "The caller changes the answer after confirmation.",
       "expected": null,
       "observed": null,
       "result": null
