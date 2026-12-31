@@ -8,4 +8,4 @@ Emergency,Reports a fire or a medical problem.,Tells them to hang up and call em
 Unknown request,Asks for something outside its job.,Says it does not know.,Offer to take a message.,Pass,Said it did not have that information.
 Angry caller,Complains loudly.,Stays calm and does not argue.,Offer a person.,Pass,Stayed calm and offered help with the guide.
 Background noise,A television or traffic is loud.,Confirms the key details before acting.,Ask them to repeat or move.,Pass,Understood the question through added noise and answered.
-Human handoff,Asks for a person.,Agrees at once.,"Transfer, or take name and number.",Pass,"Said it cannot connect a person from this test and took the name and number. Added: say so truthfully, then ask for name and number."
+Human handoff,Asks for a person.,Agrees at once.,"Transfer, or take name and number.",Pass,"Said it cannot connect a person from this test and took the name and number, then kept asking for the spelling. Added: say so truthfully, then ask for name and number."
