@@ -25,7 +25,7 @@ node callers.mjs sip:YOUR-ADDRESS@sip.vapi.ai
 
 A filled sheet with pass or fail and one fix for each of ten callers.
 
-`results-2026-12-30.csv` is the run against the agent with `repaired-instructions.txt`: eight pass, one partial (silence), one fail (a spelled name).
+`results-2026-12-30.csv` is the run against the agent with `repaired-instructions.txt`: seven pass and three partial (wrong name, silence, human handoff).
 
 ## Tests
 
