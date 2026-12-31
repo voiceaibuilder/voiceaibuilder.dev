@@ -12,7 +12,7 @@ For the scripted call: `../sip-agent`, `say`, whisper.cpp and a Vapi SIP address
 
 ## Commands
 
-Open the Vapi Dashboard and select Assistants. Select Create Assistant. Put the text of `greeting.txt` in First Message and `instructions.txt` in System Prompt. Then select Publish, review the assistant and select Talk to start the browser test. Ask the questions in `questions.txt`.
+Open the Vapi Dashboard and select Assistants. Select Create Assistant. Put the text of `greeting.txt` in First Message and `instructions.txt` in System Prompt. Before you publish, set End Call Phrases to `i will stop` (Advanced tab). Then select Publish, review the assistant and select Talk to start the browser test. Ask the questions in `questions.txt`.
 
 The scripted call over SIP:
 
@@ -35,7 +35,7 @@ cd first-browser-voice-agent && node test.mjs
 
 Offline: the files are present. The real check is the call.
 
-December 30, 2026. Browser call with an earlier prompt: greeting, two source questions and the unknown question passed; "Are you a real person?" got "I am Sapien. Built by Vapi." The line about a real person was added after that. The final prompt passed three scripted SIP calls, 15 of 15 answers, and a browser call with all five answers as expected.
+December 30, 2026. Browser call with an earlier prompt: greeting, two source questions and the unknown question passed; "Are you a real person?" got "I am Sapien. Built by Vapi." The line about a real person was added after that. An earlier final prompt passed three scripted SIP calls, 15 of 15 answers, and a browser call with all five answers as expected. The greeting and instructions were then replaced with the current VoiceAIBuilder recipe text. That exact text has not yet been run on a voice call.
 
 ## Troubleshooting
 

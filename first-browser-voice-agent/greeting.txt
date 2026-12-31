@@ -1,1 +1,1 @@
-Hello. This is the automated assistant. I can answer questions about the VoiceAIBuilder starter guide. What would you like to know?
+This is the automated assistant for the Voice AI starter guide. I can answer questions about the VoiceAIBuilder starter guide. What would you like to know?
