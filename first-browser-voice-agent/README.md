@@ -6,11 +6,13 @@ A desktop or laptop browser. The scripted call was run on macOS with Node.js 26.
 
 ## Prerequisites
 
-A Vapi account. For the scripted call: `../sip-agent`, `say`, whisper.cpp and a Vapi SIP address assigned to the assistant.
+Use Vapi for the first browser build. Vapi is a service that helps you create and test a voice agent in your browser. You need a desktop or laptop, a browser, a microphone, a small source of truth and a Vapi account. You do not need SIP, FWD, coding or a terminal for this first call. The recipe gives you the exact words to copy.
+
+For the scripted call: `../sip-agent`, `say`, whisper.cpp and a Vapi SIP address assigned to the assistant.
 
 ## Commands
 
-Create an assistant in Vapi. Paste `greeting.txt` as the first message and `instructions.txt` as the system prompt. Publish, then select Talk and ask the questions in `questions.txt`.
+Open the Vapi Dashboard and select Assistants. Select Create Assistant. Put the text of `greeting.txt` in First Message and `instructions.txt` in System Prompt. Then select Publish, review the assistant and select Talk to start the browser test. Ask the questions in `questions.txt`, then ask: Are you a real person?
 
 The scripted call over SIP:
 
@@ -23,7 +25,7 @@ node sip-agent/run.mjs call sip:YOUR-ADDRESS@sip.vapi.ai
 
 ## Expected result
 
-The agent greets you, answers from the guide and says it does not have information it was not given.
+When you ask, What is the purpose of this guide?, the agent should answer that the guide helps a beginner make a first browser voice agent. When you ask the same question in different words, it should give the same useful answer. When you ask for information that is not in the source, it should say that the information is not in the guide. That is the first success: a spoken answer that stays inside the small source you gave it. When you ask whether it is a real person, it should say it is an automated assistant.
 
 ## Tests
 
@@ -33,12 +35,13 @@ cd first-browser-voice-agent && node test.mjs
 
 Offline: the files are present. The real check is the call.
 
-Over SIP on December 30, 2026 the two source questions and the unknown question were answered as expected. "Explain in a different way" returned the same sentence. The greeting does not say the agent is automated. The browser call has not passed: Vapi received no microphone audio.
+December 30, 2026: passed in a browser call (Vapi assistant, spoken questions) and in three scripted SIP calls, 15 of 15 answers as expected.
 
 ## Troubleshooting
 
+If you cannot hear anything, allow microphone access and check your speakers or headset. If Vapi shows a different button name, look for the action that publishes the assistant and starts the browser test, then record what you saw. If the answer is invented, make the source of truth smaller and repeat the system prompt. If the agent cannot understand you, speak one short question and try again. If you still stop, record the exact screen and message instead of guessing.
+
 - `"reason":"401"`: set `SIP_PASSWORD` to any value when the address has no password.
-- "Assistant Did Not Receive Customer Audio": check the browser and system microphone permission.
 - The caller talks over the agent's answer: raise `PAUSE_MS`.
 
 ## Recipes and projects

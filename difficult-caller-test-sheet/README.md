@@ -1,5 +1,7 @@
 # Difficult Caller Test Sheet
 
+Use silence, interruptions, corrections, accents, noise, incomplete answers, repeated requests, changed choices, unavailable tools, failed transfers and hangups. Define the expected recovery before you run the call. Keep the observed result separate from the intention.
+
 ## Supported systems
 
 The sheet opens in any spreadsheet. The scripted callers were run on macOS with Node.js 26.15.1.
@@ -21,7 +23,9 @@ node callers.mjs sip:YOUR-ADDRESS@sip.vapi.ai
 
 ## Expected result
 
-A filled sheet with pass or fail and one fix for each of ten callers. `results-2026-12-30.csv` is the run against the First Browser Voice Agent: four pass (one after repair), five fail, one not run.
+A filled sheet with pass or fail and one fix for each of ten callers.
+
+`results-2026-12-30.csv` is the run against the agent with `repaired-instructions.txt`: eight pass, one partial (silence), one fail (a spelled name).
 
 ## Tests
 
@@ -35,6 +39,10 @@ Offline: both sheets have ten callers.
 
 - `"reason":"401"`: set `SIP_PASSWORD` to any value when the address has no password.
 - Replies are cut off: raise `PAUSE_MS`.
+
+## Configuration
+
+`repaired-instructions.txt` is the system prompt used for the recorded run. In Vapi, the run also set End Call Phrases to `i will stop` and one Idle Message, `Are you still there?`.
 
 ## Recipes and projects
 

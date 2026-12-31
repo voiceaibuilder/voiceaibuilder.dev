@@ -1,6 +1,8 @@
 # Hear the Words
 
-Compare what a speech-to-text tool wrote with what was said.
+Use a local speech-recognition implementation to transcribe a controlled recording without sending the audio to a cloud speech API. Choose a solution that matches the device and license. TinyASR is one current example, not the only choice.
+
+A local model can reduce cloud dependence and keep audio on the device, but it still has limits. Accuracy changes with language, accent, noise and hardware. A local speech layer does not remove the need to design the agent, transport, tools, memory or tests. Read the license before distributing a model or library.
 
 ## Supported systems
 
