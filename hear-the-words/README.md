@@ -1,0 +1,52 @@
+# Hear the Words
+
+Compare what a speech-to-text tool wrote with what was said.
+
+## Supported systems
+
+Tested on macOS with Node.js 26.15.1, ffmpeg and whisper.cpp 1.9.1 (`ggml-base.en.bin`). Other systems are untested.
+
+## Prerequisites
+
+Node.js 22 or newer, ffmpeg, whisper.cpp (`whisper-cli`) and the `ggml-base.en.bin` model file.
+
+## Commands
+
+```sh
+cd hear-the-words
+ffmpeg -y -i sample.mp3 -ar 16000 -ac 1 sample.wav
+whisper-cli -m /path/to/ggml-base.en.bin -f sample.wav -nt -np > transcript.txt
+node compare.mjs said.txt transcript.txt
+```
+
+## Configuration
+
+`said.txt` is what the recording says. `compare.mjs` lists the details it checks. It does not judge punctuation or capital letters; read the two lines it prints.
+
+## Expected result
+
+A line for each of nine details, marked `ok` or `MISS`, and a count. On December 30, 2026 the command above missed 0 of 9.
+
+## Tests
+
+```sh
+cd hear-the-words && node test.mjs
+```
+
+Offline: the sample is present, and a wrong name and a lost "not" are both caught.
+
+## Troubleshooting
+
+- `whisper-cli: command not found`: install whisper.cpp.
+- `failed to open` a model: check the path after `-m`.
+
+## Recipes and projects
+
+Project: https://voiceaiforthecurious.com/build/hear-the-words/  
+Recipe: https://voiceaibuilder.dev/cookbook/local-speech-recognition
+
+## License
+
+Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
+
+More at https://voiceaibuilder.dev
