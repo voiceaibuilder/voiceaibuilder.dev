@@ -10,11 +10,24 @@ Node.js 22 or newer with FreeSWITCH installed. Tested on macOS. Linux is unteste
 
 Node.js 22 or newer and FreeSWITCH installed.
 
+For the test call: the `sip-agent` folder beside this one, `say` on a Mac or `espeak-ng`, and whisper.cpp (`whisper-cli`) with a model file.
+
 ## Commands
 
 ```sh
-cd freeswitch-bridge
-node bridge.mjs
+# terminal 1: FreeSWITCH (brew install freeswitch)
+export BRIDGE_PASSWORD=choose-a-password
+cd freeswitch-bridge && node bridge.mjs
+
+# terminal 2: endpoint 1000 registers and answers
+export BRIDGE_PASSWORD=choose-a-password
+cd sip-agent && export WHISPER_MODEL=/path/to/ggml-base.en.bin
+SIP_SERVER=127.0.0.1:5090 SIP_USER=1000 SIP_PASSWORD=$BRIDGE_PASSWORD node run.mjs answer
+
+# terminal 3: endpoint 1001 registers and calls it
+export BRIDGE_PASSWORD=choose-a-password
+cd sip-agent && export WHISPER_MODEL=/path/to/ggml-base.en.bin
+SIP_SERVER=127.0.0.1:5090 SIP_USER=1001 SIP_PASSWORD=$BRIDGE_PASSWORD node run.mjs call sip:1000@127.0.0.1:5090
 ```
 
 ## Configuration

@@ -52,6 +52,8 @@ Offline: the files are present and the example settings hold no keys. The real c
 
 ## Recipes and projects
 
+Project: https://voiceaiforthecurious.com/build/open-source/
+
 ### Build a voice pipeline you can see
 
 Recipe: https://voiceaibuilder.dev/cookbook/build-with-pipecat  

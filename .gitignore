@@ -3,6 +3,8 @@
 !.env.example
 allowlist.json
 node_modules/
+venv/
+journal/
 target/
 *.log
 *.wav

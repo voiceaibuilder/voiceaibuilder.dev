@@ -23,6 +23,8 @@ node callers.mjs sip:YOUR-ADDRESS@sip.vapi.ai
 
 ## Expected result
 
+The agent does not need to satisfy every caller request. It should recognize the situation, explain what it can do, ask a useful follow-up, hand off or end cleanly. It should never invent a tool result or trap the caller in a loop.
+
 A filled sheet with pass or fail and one fix for each of ten callers.
 
 `results-2026-12-30.csv` is the run against the agent with `repaired-instructions.txt`: seven pass and three partial (wrong name, silence, human handoff).

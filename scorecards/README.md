@@ -49,6 +49,14 @@ Project: https://voiceaibuilder.dev/projects/ten-difficult-callers
 - Expected result: The agent does not need to satisfy every caller request. It should recognize the situation, explain what it can do, ask a useful follow-up, hand off or end cleanly. It should never invent a tool result or trap the caller in a loop.
 - Next experiment: [Find the latency in the call](https://voiceaibuilder.dev/cookbook/latency-detective)
 
+### Learn what each open layer contributes before you assemble the stack
+
+Recipe: https://voiceaibuilder.dev/cookbook/open-source-and-real-world-builds  
+Project: https://voiceaibuilder.dev/projects/open-source-and-real-world-builds
+
+- Expected result: You can show where the call enters, where signaling goes, where media goes, where the agent runs, which tool is called and what evidence proves the result. You can remove one component and explain what stops working.
+- Next experiment: [Browser to SIP](https://voiceaibuilder.dev/cookbook/browser-to-sip)
+
 ## License
 
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.

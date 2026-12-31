@@ -8,7 +8,7 @@ Node.js 22 or newer for the inspector. Python 3 and the `vcon` package for the v
 
 ## Prerequisites
 
-Node.js 22 or newer for the inspector. Python 3 and `pip install vcon` for the validator.
+Node.js 22 or newer for the inspector. Python 3 and the `vcon` package for the validator.
 
 ## Commands
 
@@ -17,8 +17,24 @@ cd vcon
 node inspect.mjs sample.json
 node inspect.mjs sample-fwd-shape.json
 # validator
-pip install vcon
+python3 -m venv venv && . venv/bin/activate && pip install vcon
 python3 validate.py your-call.vcon.json
+```
+
+To record a call and validate it, from the repository root:
+
+```sh
+cd sip-agent
+export WHISPER_MODEL=/path/to/ggml-base.en.bin
+
+# terminal 1
+VCON_DIR=journal SIP_HOST=127.0.0.1 SIP_PORT=5070 node run.mjs answer
+
+# terminal 2
+SIP_HOST=127.0.0.1 SIP_USER=caller node run.mjs call sip:agent@127.0.0.1:5070
+
+python3 -m venv venv && . venv/bin/activate && pip install vcon
+python3 validate.py journal/*.vcon.json
 ```
 
 ## Configuration
@@ -42,7 +58,7 @@ Offline: the inspector reads the sample and reports its parties, dialog and anal
 ## Troubleshooting
 
 - `not a vCon`: the file needs `vcon`, `parties` and `dialog`.
-- `ModuleNotFoundError: vcon`: run `pip install vcon` for the validator.
+- `ModuleNotFoundError: vcon`: run `. venv/bin/activate`, then `pip install vcon`.
 - A field is missing: versions differ. FWD call records say 0.0.1 and the starter agent writes 0.5.0.
 
 ## Recipes and projects
@@ -55,6 +71,12 @@ Project: https://voiceaibuilder.dev/projects/vcon-call-journal
 - Prerequisites: A completed test call, a vCon starter and a safe sample.
 - Expected result: You have a portable conversation record that another approved step can understand.
 - Next experiment: [Test the agent with people who do not follow the script](https://voiceaibuilder.dev/cookbook/ten-difficult-callers)
+
+### Give a conversation a durable, structured memory
+
+Recipe: https://voiceaibuilder.dev/cookbook/add-a-vcon
+
+- Expected result: The record identifies the conversation, separates caller words from tool results and carries only the context the next step needs. The next handler can explain the source of its context. The record does not become a place to hide unsupported conclusions.
 
 ## License
 

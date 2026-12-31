@@ -211,6 +211,12 @@ Project: https://voiceaibuilder.dev/projects/freeswitch-bridge
 - Expected result: The selected endpoints can call through the bridge and the builder can explain each segment.
 - Next experiment: [Add an AI extension to FreePBX](https://voiceaibuilder.dev/cookbook/freepbx-ai-extension)
 
+### Give a conversation a durable, structured memory
+
+Recipe: https://voiceaibuilder.dev/cookbook/add-a-vcon
+
+- Expected result: The record identifies the conversation, separates caller words from tool results and carries only the context the next step needs. The next handler can explain the source of its context. The record does not become a place to hide unsupported conclusions.
+
 ## License
 
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
