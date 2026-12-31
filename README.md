@@ -24,5 +24,3 @@ Recipe work needs a desktop or laptop with a terminal.
 Projects to build with this code: https://voiceaibuilder.dev/projects
 
 Code is MIT licensed (LICENSE). Documentation is CC BY 4.0 (LICENSE-docs). Third-party notices are in THIRD-PARTY-NOTICES.md.
-
-VoiceAIBuilder.dev was developed by Jeff Pulver and is part of the pulver.com family of projects: https://www.pulver.com/
