@@ -3,7 +3,7 @@
 // node run.mjs answer                  wait for calls and answer them
 // node run.mjs call <number-or-uri>    call an agent and ask it the sample questions (ROLE=agent: the agent calls)
 // node run.mjs answer-as-caller        answer a call and speak the QUESTIONS, for a second test endpoint
-// QUESTIONS='one|two'  SPEAK_NOW_MS=1200 (talk over the greeting)  TRACE=1  DELAY_MS  JITTER_MS  LOSS
+// QUESTIONS='one|two'  SPEAK_NOW_MS=1200 (talk over the greeting)  PAUSE_MS=900  TRACE=1  DELAY_MS  JITTER_MS  LOSS
 import { flowBrain } from "./flows.mjs";
 import fs from "node:fs";
 import readline from "node:readline";
@@ -37,6 +37,7 @@ export function converse(call, role, { questions = QUESTIONS, handoffTo, phone, 
     const begin = () => {
       listen(call, {
         silenceMs: role === "caller" ? 15000 : 8000,
+        pauseMs: +(process.env.PAUSE_MS || 900), // how long a quiet ends the other side's turn
         onBargeIn: role === "agent" ? () => { record.bargeIns++; } : undefined, // only the agent yields
         level: state.level,
         onSilence: () => { if (!closing) busy = busy.then(() => handle("")); },

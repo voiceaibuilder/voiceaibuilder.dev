@@ -13,12 +13,13 @@ export const CHECKS = [
   ["budget", [/\$12\.50|twelve dollars and fifty cents/]],
   ["the word not, before call", [/\bdo not call\b/]],
   ["time", [/before (10|ten)\b/]],
-  ["reference", [/\ba[- ,]*(407|four,? zero,? seven)\b/]],
+  ["reference letter and number", [/\bA[- ,]*(407|four,? zero,? seven)\b/], "exact case"],
 ];
 
 export function compare(text) {
   const t = text.toLowerCase().replace(/\s+/g, " ");
-  return CHECKS.map(([detail, ok]) => ({ detail, heard: ok.some((r) => r.test(t)) }));
+  const exact = text.replace(/\s+/g, " "); // a lost capital "A" reads as the word "a", not the letter
+  return CHECKS.map(([detail, ok, mode]) => ({ detail, heard: ok.some((r) => r.test(mode ? exact : t)) }));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
