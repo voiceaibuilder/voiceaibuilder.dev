@@ -1,4 +1,5 @@
 // Practical call flows for the starter agent. Choose one with FLOW=intake|booking|reminder|transfer|receptionist.
+// FLOW=two-agent-caller and FLOW=two-agent-receiver are the two fixed roles of a two-agent SIP test.
 // Each tool writes a JSON file you can open (FLOW_DIR, default: this folder), so you can see what the call did.
 import fs from "node:fs";
 
@@ -45,7 +46,36 @@ export function book(day) {
   return { ...row, again: false };
 }
 
+// The two-agent test. Each line is said at most once; anything off the script ends the call without a reply,
+// so the two agents cannot keep answering each other.
+const ASK = "What is your sample order number?";
+const NUMBER = "12345", SPOKEN = "1 2 3 4 5"; // said digit by digit so the other side hears digits
+const digits = (t) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+  .reduce((s, w, n) => s.replace(new RegExp(`\\b${w}\\b`, "g"), n), t.toLowerCase()).replace(/\D/g, "");
+const hangUp = { say: "", end: true };
+
 export const FLOWS = {
+  "two-agent-caller": {
+    exact: true, voice: "Daniel", greeting: ASK,
+    brain(t, state) {
+      const low = t.toLowerCase();
+      if (state.answered) return /recorded|test is complete/.test(low) ? { say: "Thanks. The test is complete.", end: true } : hangUp;
+      if (!/order number/.test(low)) return hangUp;
+      state.answered = true;
+      return { say: NUMBER, spoken: SPOKEN };
+    },
+  },
+  "two-agent-receiver": {
+    exact: true, greeting: "", // waits for the caller to speak first
+    brain(t, state) {
+      if (state.confirmed || silent(t.toLowerCase())) return hangUp;
+      if (!state.asked) { state.asked = true; return { say: ASK }; }
+      if (digits(t) !== NUMBER) return hangUp;
+      state.confirmed = true; // stays on the line for the caller's thanks
+      const line = (n) => `Thanks. I have recorded sample order number ${n}. This test is complete.`;
+      return { say: line(NUMBER), spoken: line(SPOKEN) };
+    },
+  },
   intake: {
     greeting: "Hello, this is a demo intake line. Who is calling?",
     brain(t, state) {
@@ -114,8 +144,9 @@ function escalate(reason, heard) {
 export function flowBrain(name) {
   const f = FLOWS[name];
   if (!f) throw new Error(`unknown FLOW ${name}: use ${Object.keys(FLOWS).join(", ")}`);
-  return { get greeting() { return f.greeting; }, brain: async (heard, state) => {
+  return { voice: f.voice, get greeting() { return f.greeting; }, brain: async (heard, state) => {
     const t = heard.trim();
+    if (f.exact) return f.brain(t, state); // no added lines
     if (silent(t.toLowerCase())) return (state.silent = (state.silent || 0) + 1) > 1 ? { say: "I did not hear anything. Goodbye.", end: true } : { say: "I did not catch that." };
     if (bye(t.toLowerCase())) return { say: "Goodbye.", end: true };
     state.silent = 0;

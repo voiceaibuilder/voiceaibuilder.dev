@@ -30,6 +30,13 @@ assert.equal((await talk("transfer", ["I want a person"])).at(-1).handoff, true)
 assert.match((await talk("receptionist", ["what are your opening hours"])).at(-1).say, /nine to five/);
 ok("intake, booking (not made twice), reminder, transfer and receptionist");
 
+const caller = await talk("two-agent-caller", ["What is your sample order number?", "Thanks. I have recorded sample order number 12345. This test is complete."]);
+assert.deepEqual(caller.map((r) => r.say), ["12345", "Thanks. The test is complete."]);
+const receiver = await talk("two-agent-receiver", ["What is your sample order number?", "one two three four five", "Thanks. The test is complete."]);
+assert.deepEqual(receiver.map((r) => r.say), ["What is your sample order number?", "Thanks. I have recorded sample order number 12345. This test is complete.", ""]);
+assert.equal((await talk("two-agent-receiver", ["hello", "hello"])).at(-1).say, ""); // off the script: no second question
+ok("two-agent roles: each line once, then the call ends");
+
 const example = JSON.parse(fs.readFileSync(path.join(here, "receptionist.example.json")));
 assert.ok(example.greeting && example.goals.length && example.fallback);
 const now = new Date().toISOString();

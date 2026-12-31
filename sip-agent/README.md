@@ -16,9 +16,44 @@ Node.js 22 or newer. For speech: `say` on a Mac or `espeak-ng`, and whisper.cpp 
 export WHISPER_MODEL=/path/to/ggml-base.en.bin
 SIP_HOST=127.0.0.1 SIP_PORT=5070 node run.mjs answer
 # in a second terminal
+export WHISPER_MODEL=/path/to/ggml-base.en.bin
 SIP_HOST=127.0.0.1 SIP_USER=caller node run.mjs call sip:agent@127.0.0.1:5070
 # or type to the agent: no network, no audio, not a call
 node run.mjs mock
+```
+
+### Two agents
+
+On this computer:
+
+```sh
+cd sip-agent
+
+# terminal 1: the receiving agent
+export WHISPER_MODEL=/path/to/ggml-base.en.bin
+FLOW=two-agent-receiver SIP_HOST=127.0.0.1 SIP_PORT=5070 node run.mjs answer
+
+# terminal 2: the caller agent
+export WHISPER_MODEL=/path/to/ggml-base.en.bin
+ROLE=agent FLOW=two-agent-caller SIP_HOST=127.0.0.1 SIP_USER=caller node run.mjs call sip:agent@127.0.0.1:5070
+```
+
+Over two FWD numbers:
+
+```sh
+cd sip-agent
+
+# terminal 1: the receiving agent registers on your second FWD number
+export WHISPER_MODEL=/path/to/ggml-base.en.bin
+export SIP_SERVER=host:port SIP_USER=second-login SIP_PASSWORD=second-password
+export STUN_SERVER=stun.l.google.com:19302
+FLOW=two-agent-receiver node run.mjs answer
+
+# terminal 2: the caller agent registers and calls it
+export WHISPER_MODEL=/path/to/ggml-base.en.bin
+export SIP_SERVER=host:port SIP_USER=login SIP_PASSWORD=password
+export STUN_SERVER=stun.l.google.com:19302
+ROLE=agent FLOW=two-agent-caller node run.mjs call SECOND-NUMBER
 ```
 
 ## Configuration
@@ -29,7 +64,7 @@ node run.mjs mock
 
 The caller hears that sample order A1041 is shipped and A1042 is processing.
 
-`FLOW=intake`, `booking`, `reminder`, `transfer` or `receptionist` changes what the agent does. Stop each process with Ctrl-C.
+`FLOW=intake`, `booking`, `reminder`, `transfer` or `receptionist` changes what the agent does. The two-agent roles are under Commands. Stop each process with Ctrl-C.
 
 ## Tests
 
@@ -41,7 +76,7 @@ Offline: order answers, each call flow, one booking not made twice and the vCon 
 
 ## Troubleshooting
 
-- `unknown FLOW`: use intake, booking, reminder, transfer or receptionist.
+- `unknown FLOW`: use intake, booking, reminder, transfer, receptionist, two-agent-caller or two-agent-receiver.
 - Nothing is transcribed: check that `WHISPER_MODEL` points to a model file.
 - `registration failed`: check `SIP_SERVER`, `SIP_USER` and `SIP_PASSWORD`, then stop any other client using that identity.
 - The call connects and you hear nothing: set `STUN_SERVER` for an account call, or `SIP_HOST=127.0.0.1` for a local one.
@@ -82,7 +117,7 @@ Recipe: https://voiceaibuilder.dev/cookbook/agent-to-agent-sip
 Project: https://voiceaibuilder.dev/projects/agent-to-agent-sip
 
 - Prerequisites: Use two agent configurations, two SIP addresses or test endpoints, a caller path and a strict conversation goal. Start on FWD or another controlled Internet voice path before adding public telephone numbers. Give each agent a name and one responsibility.
-- Expected result: The agents establish two SIP call legs, exchange the requested information, handle one clarification and end under the defined rule. The call does not loop, talk over itself forever or continue after a terminal state.
+- Expected result: The caller agent asks "What is your sample order number?" The receiving agent asks it back once. The caller agent answers 12345. The receiving agent says "Thanks. I have recorded sample order number 12345. This test is complete." The caller agent says "Thanks. The test is complete." and the call ends. Neither agent repeats a line.
 - Next experiment: [Move a caller from an agent to a person without making them start over](https://voiceaibuilder.dev/cookbook/sip-handoff)
 
 ### Move a caller from an agent to a person without making them start over
@@ -216,6 +251,12 @@ Project: https://voiceaibuilder.dev/projects/freeswitch-bridge
 Recipe: https://voiceaibuilder.dev/cookbook/add-a-vcon
 
 - Expected result: The record identifies the conversation, separates caller words from tool results and carries only the context the next step needs. The next handler can explain the source of its context. The record does not become a place to hide unsupported conclusions.
+
+### Let two agents talk
+
+Recipe: https://voiceaibuilder.dev/cookbook/let-two-agents-talk
+
+- Expected result: The caller agent asks "What is your sample order number?" The receiving agent asks it back once. The caller agent answers 12345. The receiving agent says "Thanks. I have recorded sample order number 12345. This test is complete." The caller agent says "Thanks. The test is complete." and the call ends. Neither agent repeats a line.
 
 ## License
 

@@ -26,7 +26,7 @@ export function converse(call, role, { questions = QUESTIONS, handoffTo, phone, 
   const say = async (line) => {
     const text = typeof line === "string" ? line : line.text;
     if (ttsDelayMs) await new Promise((r) => setTimeout(r, ttsDelayMs));
-    const pcm = line.pcm || await speak(text, line.voice || (role === "caller" ? process.env.CALLER_VOICE || "Daniel" : undefined)); turns.push({ who: "me", text, at: new Date().toISOString() }); call.rtp.play(pcm); };
+    const pcm = line.pcm || await speak(line.spoken || text, line.voice || (role === "caller" ? process.env.CALLER_VOICE || "Daniel" : undefined)); turns.push({ who: "me", text, at: new Date().toISOString() }); call.rtp.play(pcm); };
   return new Promise((resolve) => {
     let busy = Promise.resolve(), closing = false;
     const later = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -43,7 +43,8 @@ export function converse(call, role, { questions = QUESTIONS, handoffTo, phone, 
         onSilence: () => { if (!closing) busy = busy.then(() => handle("")); },
         onUtterance: (pcm) => { if (!closing) busy = busy.then(() => handle(pcm)); },
       });
-      if (role === "agent") busy = busy.then(() => say(flow?.greeting || GREETING));
+      const greeting = flow ? flow.greeting : GREETING;
+      if (role === "agent" && greeting) busy = busy.then(() => say({ text: greeting, voice: flow?.voice }));
       if (speakNow !== undefined) setTimeout(() => say(asked.shift()), speakNow); // talks over the greeting
     };
     const handle = async (pcm) => {
@@ -63,7 +64,7 @@ export function converse(call, role, { questions = QUESTIONS, handoffTo, phone, 
       const tb = performance.now();
       const answer = ++replies >= maxTurns ? { say: "We have reached the turn limit. Goodbye.", end: true } : await (flow?.brain || brain)(heard, state);
       const t2 = performance.now();
-      await say(answer.say);
+      if (answer.say) await say({ text: answer.say, spoken: answer.spoken, voice: flow?.voice });
       record.timings.push({ sttMs: Math.round(t1 - t0), brainMs: Math.round(t2 - tb), ttsMs: Math.round(performance.now() - t2) });
       if (answer.handoff && handoffTo) await handoff(answer);
       else if (answer.end) await bye();

@@ -4,7 +4,7 @@ Use silence, interruptions, corrections, accents, noise, incomplete answers, rep
 
 ## Supported systems
 
-The sheet opens in any spreadsheet. The scripted callers were run on macOS with Node.js 26.15.1.
+The sheet opens in any spreadsheet. The scripted callers use `say` on macOS.
 
 ## Prerequisites
 
@@ -27,15 +27,13 @@ The agent does not need to satisfy every caller request. It should recognize the
 
 A filled sheet with pass or fail and one fix for each of ten callers.
 
-`results-2026-12-30.csv` is the run against the agent with `repaired-instructions.txt`: seven pass and three partial (wrong name, silence, human handoff).
-
 ## Tests
 
 ```sh
 cd difficult-caller-test-sheet && node test.mjs
 ```
 
-Offline: both sheets have ten callers.
+Offline: the sheet has ten callers.
 
 ## Troubleshooting
 
@@ -44,7 +42,7 @@ Offline: both sheets have ten callers.
 
 ## Configuration
 
-`repaired-instructions.txt` is the system prompt used for the recorded run. In Vapi, the run also set End Call Phrases to `i will stop` and one Idle Message, `Are you still there?`.
+`repaired-instructions.txt` is a system prompt for the agent under test. In Vapi, set End Call Phrases to `i will stop` and one Idle Message, `Are you still there?`.
 
 ## Recipes and projects
 

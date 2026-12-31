@@ -2,7 +2,7 @@
 
 ## Supported systems
 
-A desktop or laptop browser. The scripted call was run on macOS with Node.js 26.15.1.
+A desktop or laptop browser. The scripted call uses `say` on macOS.
 
 ## Prerequisites
 
@@ -34,8 +34,6 @@ cd first-browser-voice-agent && node test.mjs
 ```
 
 Offline: the files are present. The real check is the call.
-
-December 30, 2026. Browser call with an earlier prompt: greeting, two source questions and the unknown question passed; "Are you a real person?" got "I am Sapien. Built by Vapi." The line about a real person was added after that. An earlier final prompt passed three scripted SIP calls, 15 of 15 answers, and a browser call with all five answers as expected. The greeting and instructions were then replaced with the current VoiceAIBuilder recipe text. On December 31, 2026 that exact text passed one scripted SIP call: the greeting and all five answers as expected. Scripted difficult callers against it: "stop", "please do not call me" and the emergency line worked; a corrected name, silence and a request for a person were only partly handled. It has not been run as a browser call.
 
 ## Troubleshooting
 

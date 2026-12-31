@@ -10,3 +10,4 @@ target/
 *.wav
 *.vcon.json
 .DS_Store
+kits-dist/

@@ -29,7 +29,7 @@ node compare.mjs said.txt transcript.txt
 
 The recording is transcribed locally and you can explain the tradeoff between privacy, accuracy, speed and hardware.
 
-A line for each of nine details, marked `ok` or `MISS`, and a count. On December 30, 2026 the command above missed 0 of 9.
+A line for each of nine details, marked `ok` or `MISS`, and a count.
 
 ## Tests
 
