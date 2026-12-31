@@ -33,7 +33,7 @@ cd first-browser-voice-agent && node test.mjs
 
 Offline: the files are present. The real check is the call.
 
-Over SIP on December 30, 2026 all four questions were answered as expected. "Explain in a different way" returned the same sentence. The greeting does not say the agent is automated. The browser call has not passed: Vapi received no microphone audio.
+Over SIP on December 30, 2026 the two source questions and the unknown question were answered as expected. "Explain in a different way" returned the same sentence. The greeting does not say the agent is automated. The browser call has not passed: Vapi received no microphone audio.
 
 ## Troubleshooting
 
