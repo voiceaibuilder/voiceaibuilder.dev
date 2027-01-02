@@ -66,6 +66,16 @@ Project: https://voiceaibuilder.dev/projects/freeswitch-bridge
 - Expected result: The selected endpoints can call through the bridge and the builder can explain each segment.
 - Next experiment: [Add an AI extension to FreePBX](https://voiceaibuilder.dev/cookbook/freepbx-ai-extension)
 
+### Bridge a browser to SIP
+
+Recipe ID: R-010  
+Recipe: https://voiceaibuilder.dev/cookbook/bridge-a-browser-to-sip  
+Project: https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip
+
+- Prerequisites: A browser, a secure bridge, a SIP endpoint and microphone access.
+- Expected result: The browser and SIP endpoint can exchange audio through the bridge.
+- Next experiment: [Put a Vapi agent on a SIP address and call it](https://voiceaibuilder.dev/cookbook/vapi-sip-agent)
+
 ## License
 
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.

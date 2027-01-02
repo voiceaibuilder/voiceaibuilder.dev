@@ -62,5 +62,5 @@ More at https://voiceaibuilder.dev
 <!-- lessons -->
 ## Lessons that use this folder
 
-No lesson uses it.
+- LP-P010, Lesson 10: [Build an inbound SIP agent](https://voiceaibuilder.dev/projects/inbound-sip-agent)
 <!-- /lessons -->
