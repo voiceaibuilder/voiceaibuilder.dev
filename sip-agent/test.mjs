@@ -29,6 +29,10 @@ assert.equal((await talk("reminder", ["yes", "five"])).at(-1).end, true);
 assert.equal((await talk("transfer", ["I want a person"])).at(-1).handoff, true);
 assert.match((await talk("receptionist", ["what are your opening hours"])).at(-1).say, /nine to five/);
 ok("intake, booking (not made twice), reminder, transfer and receptionist");
+const [urgent] = await talk("transfer", ["There is an emergency"]);
+assert.match(urgent.say, /call emergency services/); assert.equal(urgent.end, true); assert.ok(!urgent.handoff);
+assert.equal((await talk("reminder", ["Can I talk to a person?"])).at(-1).handoff, true);
+ok("an emergency is refused, and the reminder hands over to a person");
 
 const caller = await talk("two-agent-caller", ["What is your sample order number?", "Thanks. I have recorded sample order number 12345. This test is complete."]);
 assert.deepEqual(caller.map((r) => r.say), ["12345", "Thanks. The test is complete."]);
