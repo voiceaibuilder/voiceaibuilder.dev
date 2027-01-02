@@ -2,7 +2,7 @@
 
 ## Supported systems
 
-A desktop or laptop browser. The scripted call uses `say` on macOS.
+A desktop or laptop browser.
 
 ## Prerequisites
 
@@ -39,6 +39,11 @@ Offline: the files are present. The real check is the call.
 
 If you cannot hear anything, allow microphone access and check your speakers or headset. If Vapi shows a different button name, look for the action that publishes the assistant and starts the browser test, then record what you saw. If the answer is invented, make the source of truth smaller and repeat the system prompt. If the agent cannot understand you, speak one short question and try again. If you still stop, record the exact screen and message instead of guessing.
 
+
+## Scripted call over SIP, optional
+
+This needs macOS, for `say`.
+
 - `"reason":"401"`: set `SIP_PASSWORD` to any value when the address has no password.
 - The caller talks over the agent's answer: raise `PAUSE_MS`.
 
@@ -53,3 +58,9 @@ Recipe: https://voiceaibuilder.dev/cookbook/your-first-voice-agent
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P001, Lesson 1: [Your first voice agent](https://voiceaibuilder.dev/projects/your-first-voice-agent)
+<!-- /lessons -->

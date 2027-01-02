@@ -58,3 +58,9 @@ Project: https://voiceaibuilder.dev/projects/inbound-sip-agent
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+No lesson uses it.
+<!-- /lessons -->

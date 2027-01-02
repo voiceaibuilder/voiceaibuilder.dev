@@ -84,3 +84,14 @@ Recipe: https://voiceaibuilder.dev/cookbook/add-a-vcon
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P009, Lesson 9: [Create a vCon call journal](https://voiceaibuilder.dev/projects/vcon-call-journal)
+- LP-P022, Lesson 22: [Reconnect after a dropped call](https://voiceaibuilder.dev/projects/reconnect-after-drop)
+- LP-P027, Lesson 27: [Build a fictional receptionist](https://voiceaibuilder.dev/projects/receptionist)
+- LP-P028, Lesson 28: [Connect receptionist to a calendar](https://voiceaibuilder.dev/projects/confirm-an-appointment)
+- LP-P029, Lesson 29: [Make a reservation from a small list](https://voiceaibuilder.dev/projects/make-a-reservation)
+- LP-P030, Lesson 30: [Check inventory without guessing](https://voiceaibuilder.dev/projects/check-inventory)
+<!-- /lessons -->

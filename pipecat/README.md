@@ -69,3 +69,9 @@ Project: https://voiceaibuilder.dev/projects/build-with-pipecat
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P023, Lesson 23: [Build a voice pipeline you can see](https://voiceaibuilder.dev/projects/build-with-pipecat)
+<!-- /lessons -->

@@ -281,3 +281,28 @@ Recipe: https://voiceaibuilder.dev/cookbook/let-two-agents-talk
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P003, Lesson 3: [Call an Internet endpoint from your browser](https://voiceaibuilder.dev/projects/browser-fwd-rvoip)
+- LP-P004, Lesson 4: [Point a browser at SIP](https://voiceaibuilder.dev/projects/browser-to-sip)
+- LP-P005, Lesson 5: [Bridge a browser to SIP](https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip)
+- LP-P007, Lesson 7: [Let Vapi answer an FWD identity](https://voiceaibuilder.dev/projects/fwd-to-vapi)
+- LP-P008, Lesson 8: [Call a Vapi agent from a browser over FWD](https://voiceaibuilder.dev/projects/browser-fwd-vapi)
+- LP-P009, Lesson 9: [Create a vCon call journal](https://voiceaibuilder.dev/projects/vcon-call-journal)
+- LP-P010, Lesson 10: [Build an inbound SIP agent](https://voiceaibuilder.dev/projects/inbound-sip-agent)
+- LP-P011, Lesson 11: [Build an outbound SIP agent](https://voiceaibuilder.dev/projects/outbound-sip-agent)
+- LP-P012, Lesson 12: [Let two voice agents call each other](https://voiceaibuilder.dev/projects/agent-to-agent-sip)
+- LP-P013, Lesson 13: [Build a FreeSWITCH voice bridge](https://voiceaibuilder.dev/projects/freeswitch-bridge)
+- LP-P014, Lesson 14: [Move a caller to a person](https://voiceaibuilder.dev/projects/sip-handoff)
+- LP-P015, Lesson 15: [Build transfer and escalation behavior](https://voiceaibuilder.dev/projects/transfer-escalation)
+- LP-P016, Lesson 16: [Build a voice intake flow](https://voiceaibuilder.dev/projects/voice-intake)
+- LP-P017, Lesson 17: [Build a booking agent](https://voiceaibuilder.dev/projects/booking-agent)
+- LP-P018, Lesson 18: [Build a reminder or survey agent](https://voiceaibuilder.dev/projects/reminder-survey-agent)
+- LP-P019, Lesson 19: [Test ten difficult callers](https://voiceaibuilder.dev/projects/ten-difficult-callers)
+- LP-P020, Lesson 20: [Find latency in the call](https://voiceaibuilder.dev/projects/latency-detective)
+- LP-P021, Lesson 21: [Survive interruption and barge-in](https://voiceaibuilder.dev/projects/interruption-and-barge-in)
+- LP-P025, Lesson 25: [Add an AI extension to FreePBX](https://voiceaibuilder.dev/projects/freepbx-ai-extension)
+- LP-P032, Lesson 32: [Give the agent one safe tool](https://voiceaibuilder.dev/projects/connect-a-tool)
+<!-- /lessons -->

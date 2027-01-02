@@ -19,7 +19,11 @@ Recipe work needs a desktop or laptop with a terminal.
 | [first-browser-voice-agent](first-browser-voice-agent) | Greeting, instructions and questions for a first agent | [recipe](https://voiceaibuilder.dev/cookbook/your-first-voice-agent) |
 | [difficult-caller-test-sheet](difficult-caller-test-sheet) | Ten difficult callers and a test sheet | [recipe](https://voiceaibuilder.dev/cookbook/ten-difficult-callers) |
 | [scorecards](scorecards) | Blank test scorecards | [recipe](https://voiceaibuilder.dev/cookbook/ten-difficult-callers) |
+| [browser-webrtc](browser-webrtc) | The browser page for the FreeSWITCH bridge | [lesson](https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip) |
+| [asterisk](asterisk) | Two Asterisk files, not tested | [lesson](https://voiceaibuilder.dev/projects/freepbx-ai-extension) |
 | [event-outbound](event-outbound) | An allowlist guard for hackathon test calls | [host a hackathon](https://voiceaibuilder.dev/hackathons/host) |
+
+The 32 lessons, each with its address and kit: [CURRICULUM.md](CURRICULUM.md).
 
 Projects to build with this code: https://voiceaibuilder.dev/projects
 

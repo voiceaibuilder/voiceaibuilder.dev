@@ -63,3 +63,9 @@ Project: https://voiceaibuilder.dev/projects/open-source-and-real-world-builds
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P019, Lesson 19: [Test ten difficult callers](https://voiceaibuilder.dev/projects/ten-difficult-callers)
+<!-- /lessons -->

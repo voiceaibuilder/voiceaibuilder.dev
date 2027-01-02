@@ -93,3 +93,11 @@ Project: https://voiceaibuilder.dev/projects/browser-fwd-vapi
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P003, Lesson 3: [Call an Internet endpoint from your browser](https://voiceaibuilder.dev/projects/browser-fwd-rvoip)
+- LP-P004, Lesson 4: [Point a browser at SIP](https://voiceaibuilder.dev/projects/browser-to-sip)
+- LP-P008, Lesson 8: [Call a Vapi agent from a browser over FWD](https://voiceaibuilder.dev/projects/browser-fwd-vapi)
+<!-- /lessons -->

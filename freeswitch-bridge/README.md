@@ -71,3 +71,10 @@ Project: https://voiceaibuilder.dev/projects/freeswitch-bridge
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P005, Lesson 5: [Bridge a browser to SIP](https://voiceaibuilder.dev/projects/bridge-a-browser-to-sip)
+- LP-P013, Lesson 13: [Build a FreeSWITCH voice bridge](https://voiceaibuilder.dev/projects/freeswitch-bridge)
+<!-- /lessons -->

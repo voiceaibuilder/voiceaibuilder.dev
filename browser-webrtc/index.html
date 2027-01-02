@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Browser-first WebRTC path</title>
+<style>body{font:16px system-ui;max-width:640px;margin:24px auto;padding:0 16px;color:#111}input,button{font:inherit;padding:6px;margin:4px 0}pre{background:#F4EEFA;padding:12px;white-space:pre-wrap}</style>
+<h1>Browser-first WebRTC path</h1>
+<p>Keep this tab open. Test calls only.</p>
+<p><input id="ws" value="wss://127.0.0.1:7443"> <input id="user" value="1000" size="6"> <input id="password" type="password" placeholder="password from bridge.mjs"></p>
+<p><input id="target" value="agent" size="10"> <label><input type="checkbox" id="ai"> AI layer speaks for me</label></p>
+<p><button id="call">Call</button> <button id="hangup">Hang up</button> <button id="save">Save vCon</button></p>
+<audio id="far" autoplay></audio>
+<pre id="log"></pre>
+<script src="app.js" type="module"></script>

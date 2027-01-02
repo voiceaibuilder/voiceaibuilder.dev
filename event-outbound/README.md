@@ -53,3 +53,9 @@ Used when you host: https://voiceaibuilder.dev/hackathons/host
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+No lesson uses it.
+<!-- /lessons -->

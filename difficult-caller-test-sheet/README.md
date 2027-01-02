@@ -37,7 +37,6 @@ Offline: the sheet has ten callers.
 
 ## Troubleshooting
 
-- `"reason":"401"`: set `SIP_PASSWORD` to any value when the address has no password.
 - Replies are cut off: raise `PAUSE_MS`.
 
 ## Configuration
@@ -55,3 +54,9 @@ Recipe: https://voiceaibuilder.dev/cookbook/ten-difficult-callers
 Code: MIT (LICENSE). Documentation: CC BY 4.0 (LICENSE-docs). Third-party notices: THIRD-PARTY-NOTICES.md.
 
 More at https://voiceaibuilder.dev
+
+<!-- lessons -->
+## Lessons that use this folder
+
+- LP-P019, Lesson 19: [Test ten difficult callers](https://voiceaibuilder.dev/projects/ten-difficult-callers)
+<!-- /lessons -->
