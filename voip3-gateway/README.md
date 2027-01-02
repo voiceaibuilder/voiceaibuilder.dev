@@ -8,7 +8,7 @@ macOS with git, Node.js 22 or newer, and `brew install rust opus`. Other systems
 
 ## Prerequisites
 
-git, Node.js 22 or newer, `brew install rust opus`, a FWD identity and a second endpoint of your own to call. The `sip-agent` folder beside this one.
+git, Node.js 22 or newer, `brew install rust opus`, one FWD identity and a destination to call: a second endpoint of your own or the FWD test line 67144. The `sip-agent` folder beside this one.
 
 ## Commands
 
@@ -54,7 +54,7 @@ Recipe ID: R-023
 Recipe: https://voiceaibuilder.dev/cookbook/browser-fwd-rvoip  
 Project: https://voiceaibuilder.dev/projects/browser-fwd-rvoip
 
-- Prerequisites: A terminal, Chrome, a FWD account and a second FWD address.
+- Prerequisites: A terminal, Chrome, one FWD account and a destination: a second endpoint of your own or the FWD test line 67144.
 - Expected result: The browser should place the call to the selected FWD identity. When the second endpoint answers, you should hear audio in both directions. The browser should show a connection state and the call should stop when you end it or close the page. The result proves a browser, bridge, SIP path and FWD endpoint can work together. It does not prove that every browser, network, codec or agent path will behave the same way.
 - Next experiment: [Put a Vapi agent on a SIP address and call it](https://voiceaibuilder.dev/cookbook/vapi-sip-agent)
 

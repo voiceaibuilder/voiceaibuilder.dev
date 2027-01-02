@@ -98,6 +98,7 @@ export const FLOWS = {
     greeting: "Hello, this is a demo reminder about your visit tomorrow. Will you be there, yes or no?",
     brain(t, state) {
       const low = t.toLowerCase();
+      if (/\b(person|human|someone|representative)\b/.test(low)) return escalate("asked for a person", t);
       if (state.answer === undefined) {
         const answer = /\b(no|cannot|can't|not)\b/.test(low) ? "no" : /\b(yes|yeah|yep|sure|will)\b/.test(low) ? "yes" : null;
         if (!answer) return { say: "Please say yes or no." };
@@ -130,7 +131,9 @@ export const FLOWS = {
   transfer: {
     greeting: "Hello, this is a demo help line. What is the problem?",
     brain(t, state) {
-      const why = /(person|human|someone|representative)/i.test(t) ? "asked for a person" : /(angry|cancel|complain|refund)/i.test(t) ? "complaint or cancellation" : /(broken|emergency|not working|urgent)/i.test(t) ? "urgent fault" : null;
+      // An emergency is not handled here: say so and stop.
+      if (/(emergency|ambulance|\b911\b|\bfire\b)/i.test(t)) { save("transfers", [...load("transfers"), { reason: "emergency refused", heard: t, at: new Date().toISOString() }]); return { say: "I cannot help with an emergency. Hang up and call emergency services.", end: true }; }
+      const why = /(person|human|someone|representative)/i.test(t) ? "asked for a person" : /(angry|cancel|complain|refund)/i.test(t) ? "complaint or cancellation" : /(broken|not working|urgent)/i.test(t) ? "urgent fault" : null;
       if (!why) return (state.tries = (state.tries || 0) + 1) > 1 ? escalate("not understood twice", t) : { say: "Please tell me a little more." };
       return escalate(why, t);
     },

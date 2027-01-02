@@ -1,0 +1,18 @@
+{
+  "simple": { "business": "Maple Street Shop", "greeting": "Hello, Maple Street Shop. How can I help?",
+    "answers": { "hours": "We are open nine to five, Monday to Friday.", "address": "We are at 12 Maple Street. It is a made-up address." } },
+  "vet": { "business": "Willow Vet Clinic", "greeting": "Hello, Willow Vet Clinic. How can I help?",
+    "answers": { "hours": "The clinic is open eight to six, Monday to Saturday.", "shot": "" },
+    "pets": { "george": { "kind": "dog", "shot": "George's practice vaccination reminder is set for March 3." },
+              "pepper": { "kind": "cat", "shot": "Pepper's practice vaccination reminder is set for April 14." } },
+    "book": "visit" },
+  "pizza": { "business": "Corner Slice", "greeting": "Hello, Corner Slice. What can I get started for you?",
+    "answers": { "hours": "We are open eleven to ten, every day." },
+    "menu": ["margherita", "mushroom", "pepperoni"], "order": "pickup" },
+  "airline": { "business": "Paper Plane Air", "greeting": "Hello, Paper Plane Air practice line. How can I help?",
+    "answers": { "baggage": "On this made-up airline, one bag is included." },
+    "reservations": { "pp123": { "now": "the 8 in the morning flight", "other": ["the noon flight", "the 6 in the evening flight"] } } },
+  "donut": { "business": "Jeff's Donut Shop", "greeting": "Jeff's Donut Shop. Would you like to order ahead?",
+    "answers": { "hours": "We open at six in the morning and close at two." },
+    "menu": ["glazed", "chocolate", "cinnamon", "boston cream"], "order": "drive-through or walk-in" }
+}

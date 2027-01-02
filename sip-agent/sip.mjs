@@ -154,7 +154,7 @@ export class Phone extends EventEmitter {
   get aor() { return `sip:${this.user}@${this.server || `${this.host}:${this.port}`}`; }
   #contact() { return `<sip:${this.user}@${this.public.host}:${this.public.port}>`; }
   #via(branch) { return `SIP/2.0/UDP ${this.public.host}:${this.public.port};rport;branch=${branch}`; }
-  #send(text, to) { this.trace.push(`${Math.round(performance.now())}ms -> ${text.split("\r\n")[0]}`); this.sock.send(text, to.port, to.host); }
+  #send(text, to) { this.trace.push(`${Math.round(performance.now())}ms -> ${text.split("\r\n")[0]}`); try { this.sock.send(text, to.port, to.host); } catch {} } // a retry can fire after close()
   #message(start, headers, body = "") {
     return [start, ...headers.map(([k, v]) => `${k}: ${v}`), "User-Agent: voice-ai-starter", ...(body ? ["Content-Type: application/sdp"] : []), `Content-Length: ${Buffer.byteLength(body)}`, "", body].join("\r\n");
   }

@@ -1,0 +1,2 @@
+{ "note": "A made-up test calendar. open: nobody has it. full: already taken.",
+  "slots": { "monday 10": "open", "monday 2": "full", "tuesday 10": "full", "tuesday 2": "full", "friday 4": "open" } }
