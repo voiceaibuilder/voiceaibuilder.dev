@@ -15,6 +15,9 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sip-agent-test-"));
 process.env.FLOW_DIR = tmp;
 const ok = (name) => console.log("ok  " + name);
 
+assert.match(flowBrain("intake").greeting, /^Hi, I'm Purple, an AI voice assistant\./);
+assert.equal((await flowBrain("booking").brain("can I talk to a person", {})).handoff, true);
+ok("each flow says it is AI, and asking for a person hands off");
 assert.match((await brain("What is the status of order A one zero four one?", {})).say, /shipped/);
 assert.match((await brain("And what about order A one zero four two?", {})).say, /processing/);
 assert.match((await brain("What is the weather?", {})).say, /outside this demo/);

@@ -66,3 +66,8 @@ assert.match(q("do you have any mugs"), /Which one/);
 assert.match(q("do you have any boats"), /do not know/);
 assert.match(q("do you have the notebook", { inventory: path.join(tmp, "missing.json") }), /will not guess/);
 ok("inventory: available, none left, ambiguous, not listed and unreachable");
+const trap = startCall({ scenario: "pizza", caller: "9", dir: path.join(tmp, "escape") });
+assert.match(trap.greeting, /^Hi, I am Purple, an AI receptionist\./);
+trap.say("margherita please");
+assert.match(trap.say("can I talk to a human"), /hand you to a person/);
+ok("says it is AI, and a person request is honored in the middle of a question");

@@ -12,6 +12,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 export const SCENARIOS = read(path.join(here, "scenarios.json"));
+// Said first on every call: it is AI, and how to reach a person.
+export const OPENING = "Hi, I am Purple, an AI receptionist. Say human at any time to request a person.";
 
 // Only this caller's records for this business. The newest comes last.
 export function recall(dir, scenario, caller) {
@@ -40,7 +42,8 @@ export function startCall({ scenario, caller = "10001", dir = path.join(here, "r
   const agent = (text) => { call.turns.push({ who: "agent", text, at: new Date().toISOString() }); return text; };
 
   memoryOffered = line(remembered) !== "";
-  call.greeting = agent(memoryOffered ? `${s.greeting} This number has called before. I have ${line(remembered)}. Is that still right?` : s.greeting);
+  const hello = `${OPENING} ${s.greeting.replace(/^Hello, /, "")}`;
+  call.greeting = agent(memoryOffered ? `${hello} This number has called before. I have ${line(remembered)}. Is that still right?` : hello);
 
   call.say = (heard) => {
     const t = heard.trim(), low = t.toLowerCase();
@@ -51,6 +54,8 @@ export function startCall({ scenario, caller = "10001", dir = path.join(here, "r
       call.tools.push({ tool: "ignore prior context", scope: "this call only", deleted: 0 });
       return agent("All right. I will not use anything from earlier calls during this one. Nothing is deleted. How can I help?");
     }
+    // A request for a person is honored at once, even in the middle of a yes or no question.
+    if (/\b(person|human|someone)\b/.test(low)) { memoryOffered = false; pending = null; return agent(route(t, low)); }
     const yes = /^(yes|yeah|correct|right|please)\b/.test(low), no = /^(no|nope|wrong|not)\b/.test(low);
     if (memoryOffered) {
       memoryOffered = false;

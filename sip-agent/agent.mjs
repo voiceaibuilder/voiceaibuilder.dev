@@ -7,7 +7,9 @@ import os from "node:os";
 import path from "node:path";
 
 const run = promisify(execFile);
-export const GREETING = "Hi, I'm a demo order assistant. This is a test. What is your sample order number?";
+// Every agent says it is AI at the start and how to reach a person.
+export const DISCLOSURE = "Hi, I'm Purple, an AI voice assistant. Say human at any time to ask for a person.";
+export const GREETING = `${DISCLOSURE} This is a test. What is your sample order number?`;
 export const ORDERS = { A1041: "shipped", A1042: "processing" };
 const WORDS = { zero: 0, oh: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, forty: 40, "forty one": 41, "forty two": 42 };
 

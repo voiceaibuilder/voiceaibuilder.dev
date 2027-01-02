@@ -2,6 +2,7 @@
 // FLOW=two-agent-caller and FLOW=two-agent-receiver are the two fixed roles of a two-agent SIP test.
 // Each tool writes a JSON file you can open (FLOW_DIR, default: this folder), so you can see what the call did.
 import fs from "node:fs";
+import { DISCLOSURE } from "./agent.mjs";
 
 const file = (name) => `${process.env.FLOW_DIR || "."}/${name}.json`;
 const load = (name) => { try { return JSON.parse(fs.readFileSync(file(name), "utf8")); } catch { return []; } };
@@ -147,12 +148,15 @@ function escalate(reason, heard) {
 export function flowBrain(name) {
   const f = FLOWS[name];
   if (!f) throw new Error(`unknown FLOW ${name}: use ${Object.keys(FLOWS).join(", ")}`);
-  return { voice: f.voice, get greeting() { return f.greeting; }, brain: async (heard, state) => {
+  // The two fixed test roles add no lines. Every other flow opens with the disclosure and honors a request for a person.
+  const opening = () => `${DISCLOSURE} ${f.greeting.replace(/^Hello, t/, "T")}`;
+  return { voice: f.voice, get greeting() { return f.exact ? f.greeting : opening(); }, brain: async (heard, state) => {
     const t = heard.trim();
     if (f.exact) return f.brain(t, state); // no added lines
     if (silent(t.toLowerCase())) return (state.silent = (state.silent || 0) + 1) > 1 ? { say: "I did not hear anything. Goodbye.", end: true } : { say: "I did not catch that." };
     if (bye(t.toLowerCase())) return { say: "Goodbye.", end: true };
     state.silent = 0;
+    if (/\b(person|human|someone|somebody|representative|operator)\b/i.test(t) && !/(emergency|ambulance|\b911\b|\bfire\b)/i.test(t)) return escalate("asked for a person", t);
     return f.brain(t, state);
   } };
 }
